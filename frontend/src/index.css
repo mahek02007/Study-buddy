@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  /* Soft Pastel Palette */
+  --color-lavender-50: #f6f4ff;
+  --color-lavender-100: #ece7ff;
+  --color-lavender-200: #dbd1ff;
+  --color-lavender-400: #a089ff;
+  --color-lavender-500: #7c62e8;
+  --color-lavender-600: #6548cf;
+
+  --color-peach-50: #fff6f1;
+  --color-peach-100: #ffe9de;
+  --color-peach-200: #ffd4bf;
+  --color-peach-400: #ff9f7d;
+  --color-peach-500: #f07e57;
+
+  --color-mint-50: #f1fbf7;
+  --color-mint-100: #dcf5ec;
+  --color-mint-200: #b9ebd9;
+  --color-mint-500: #2f9e79;
+  --color-mint-600: #217e60;
+
+  --color-cream-50: #fffdf9;
+  --color-cream-100: #fcf6ec;
+  --color-cream-200: #f3e8d8;
+
+  /* Neutrals */
+  --color-ink-900: #27223d;
+  --color-ink-700: #4c4566;
+  --color-ink-500: #766f91;
+  --color-ink-300: #b9b3cf;
+
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Nunito", system-ui, -apple-system, sans-serif;
+
+  /* Subtle Shadows */
+  --shadow-soft: 0 8px 30px -12px rgba(76, 69, 102, 0.12);
+  --shadow-card: 0 12px 36px -16px rgba(101, 72, 207, 0.14);
+  --shadow-float: 0 18px 45px -18px rgba(76, 69, 102, 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  body {
+    background-color: var(--color-cream-50);
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(236, 231, 255, 0.65), transparent 34%),
+      radial-gradient(circle at 92% 8%, rgba(255, 233, 222, 0.6), transparent 32%),
+      radial-gradient(circle at 80% 85%, rgba(220, 245, 236, 0.55), transparent 36%);
+    min-height: 100vh;
+  }
+}

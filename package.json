@@ -1,0 +1,14 @@
+{
+  "name": "study-buddy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Study Buddy — AI-powered personal learning companion",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "prisma:generate": "npm --prefix backend run prisma:generate",
+    "prisma:migrate": "npm --prefix backend run prisma:migrate"
+  }
+}
