@@ -9,7 +9,7 @@ export const listSyllabusTopics = async (userId, { subjectId } = {}) => {
       subject: { userId },
       ...(subjectId ? { subjectId } : {}),
     },
-    orderBy: { title: 'asc' },
+    orderBy: [{ orderIndex: 'asc' }, { createdAt: 'asc' }],
     include: { subject: { select: { id: true, name: true } } },
   });
 };

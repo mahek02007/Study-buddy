@@ -54,11 +54,14 @@ model User {
 }
 
 model Subject {
-  id          String  @id @default(cuid())
+  id          String    @id @default(cuid())
   name        String
   description String?
+  examDate    DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @default(now()) @updatedAt
   userId      String
-  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   syllabusTopics SyllabusTopic[]
   studySessions  StudySession[]
@@ -73,9 +76,12 @@ model Subject {
 
 model SyllabusTopic {
   id               String           @id @default(cuid())
+  chapter          String?
   title            String
   description      String?
   completionStatus CompletionStatus @default(NOT_STARTED)
+  orderIndex       Int              @default(0)
+  createdAt        DateTime         @default(now())
   subjectId        String
   subject          Subject          @relation(fields: [subjectId], references: [id], onDelete: Cascade)
 
@@ -148,12 +154,15 @@ model QuizAttempt {
 }
 
 model StudyMaterial {
-  id        String  @id @default(cuid())
-  fileName  String
-  fileType  String
-  filePath  String
-  subjectId String
-  subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  id            String   @id @default(cuid())
+  fileName      String
+  fileType      String
+  filePath      String
+  fileSize      Int      @default(0)
+  extractedText String?
+  createdAt     DateTime @default(now())
+  subjectId     String
+  subject       Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
 
   @@index([subjectId])
   @@map("study_materials")

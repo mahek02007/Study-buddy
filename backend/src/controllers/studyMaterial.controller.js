@@ -1,3 +1,5 @@
+import fs from 'node:fs/promises';
+import { ApiError } from '../utils/ApiError.js';
 import * as studyMaterialService from '../services/studyMaterial.service.js';
 
 export const list = async (req, res, next) => {
@@ -16,6 +18,41 @@ export const getById = async (req, res, next) => {
       req.validatedParams.id,
     );
     res.json({ success: true, data: item });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const uploadPdf = async (req, res, next) => {
+  try {
+    const item = await studyMaterialService.uploadPdfMaterial(
+      req.user.id,
+      req.body?.subjectId,
+      req.file,
+    );
+    res.status(201).json({ success: true, data: item });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const download = async (req, res, next) => {
+  try {
+    const info = await studyMaterialService.getStudyMaterialDownloadInfo(
+      req.user.id,
+      req.validatedParams.id,
+    );
+    try {
+      await fs.access(info.absolutePath);
+    } catch {
+      throw new ApiError(404, 'Stored PDF file could not be found on the server.');
+    }
+    res.setHeader('Content-Type', info.fileType || 'application/pdf');
+    res.setHeader(
+      'Content-Disposition',
+      `inline; filename="${info.fileName.replace(/"/g, '')}"`,
+    );
+    res.sendFile(info.absolutePath);
   } catch (error) {
     next(error);
   }

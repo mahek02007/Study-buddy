@@ -31,3 +31,6 @@ Thumbs.db
 
 # Prisma generated client (if custom output is used)
 backend/generated/
+
+# Uploaded study materials
+backend/uploads/

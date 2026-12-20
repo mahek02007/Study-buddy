@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard,
+  BookMarked,
   CalendarDays,
   Sparkles,
   ClipboardCheck,
@@ -18,6 +19,7 @@ import { SAMPLE_STUDENT } from '../../data/sampleData.js';
 
 export const SIDEBAR_ITEMS = [
   { label: 'Dashboard', to: '/', icon: LayoutDashboard, end: true },
+  { label: 'Subjects & Syllabus', to: '/subjects', icon: BookMarked },
   { label: 'Study Planner', to: '/planner', icon: CalendarDays },
   { label: 'AI Study Tutor', to: '/tutor', icon: Sparkles },
   { label: 'Practice & Quizzes', to: '/quizzes', icon: ClipboardCheck },
