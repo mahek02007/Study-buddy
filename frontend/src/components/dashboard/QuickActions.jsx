@@ -1,0 +1,30 @@
+import { Link } from 'react-router-dom';
+import { Sparkles, Timer, ClipboardCheck, NotebookPen, ArrowRight } from 'lucide-react';
+import { cn } from '../../utils/cn.js';
+
+const ACTIONS = [
+  { label: 'Ask AI Tutor', hint: 'Preview chat layout', to: '/tutor', icon: Sparkles, cardClass: 'bg-lavender-50 border-lavender-200 hover:bg-lavender-100/80', iconClass: 'bg-white text-lavender-600' },
+  { label: 'Start Focus Timer', hint: '25-min Pomodoro', to: '/focus', icon: Timer, cardClass: 'bg-peach-50 border-peach-200 hover:bg-peach-100/80', iconClass: 'bg-white text-peach-500' },
+  { label: 'Take a Quiz', hint: 'Try sample quiz', to: '/quizzes', icon: ClipboardCheck, cardClass: 'bg-mint-50 border-mint-200 hover:bg-mint-100/80', iconClass: 'bg-white text-mint-600' },
+  { label: 'Open Notes', hint: 'Create & review', to: '/notes', icon: NotebookPen, cardClass: 'bg-cream-100 border-cream-200 hover:bg-cream-200/60', iconClass: 'bg-white text-ink-700' },
+];
+
+export const QuickActions = () => (
+  <section aria-label="Quick actions">
+    <div className="mb-3"><h2 className="font-display text-lg font-bold text-ink-900">Quick Actions</h2></div>
+    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {ACTIONS.map(({ label, hint, to, icon: Icon, cardClass, iconClass }) => (
+        <Link key={to} to={to} className={cn('group flex items-center justify-between gap-3 rounded-3xl border p-4 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card', cardClass)}>
+          <div className="flex items-center gap-3 min-w-0">
+            <div className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl shadow-soft', iconClass)}><Icon className="h-5 w-5" /></div>
+            <div className="min-w-0">
+              <p className="truncate font-display text-sm font-bold text-ink-900">{label}</p>
+              <p className="truncate text-xs font-semibold text-ink-500">{hint}</p>
+            </div>
+          </div>
+          <ArrowRight className="h-4 w-4 shrink-0 text-ink-500 transition-transform duration-200 group-hover:translate-x-1" />
+        </Link>
+      ))}
+    </div>
+  </section>
+);

@@ -1,3 +1,6 @@
-import { apiRequest } from './apiClient.js';
+import { axiosClient } from './axiosClient.js';
 
-export const fetchBackendHealth = () => apiRequest('/health');
+export const fetchBackendHealth = async () => {
+  const { data } = await axiosClient.get('/health');
+  return data;
+};

@@ -1,6 +1,11 @@
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 
-dotenv.config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 const parsePort = (value, fallback) => {
   const parsed = Number.parseInt(value ?? '', 10);
@@ -23,6 +28,7 @@ export const env = {
   databaseUrl: process.env.DATABASE_URL?.trim() || '',
   jwtSecret: process.env.JWT_SECRET?.trim() || '',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN?.trim() || '7d',
+  authCookieName: process.env.AUTH_COOKIE_NAME?.trim() || 'sb_token',
   llmProvider: process.env.LLM_PROVIDER?.trim() || 'openai-compatible',
   llmApiBaseUrl: process.env.LLM_API_BASE_URL?.trim() || '',
   llmApiKey: process.env.LLM_API_KEY?.trim() || '',

@@ -1,0 +1,194 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { User, Bell, Target, LogOut, GraduationCap, Mail, Calendar } from 'lucide-react';
+import { PageHeader } from '../components/common/PageHeader.jsx';
+import { Card } from '../components/common/Card.jsx';
+import { Badge } from '../components/common/Badge.jsx';
+import { Button } from '../components/common/Button.jsx';
+import { SystemStatusSection } from '../components/home/SystemStatusSection.jsx';
+import { useHealthCheck } from '../hooks/useHealthCheck.js';
+import { useAuth } from '../context/AuthContext.jsx';
+import { SAMPLE_STUDENT } from '../data/sampleData.js';
+
+const LEVEL_LABELS = {
+  SCHOOL: 'School Student',
+  COLLEGE: 'College Learner',
+  COMPETITIVE: 'Competitive Exam',
+};
+
+const getInitials = (name = '') => {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'SB';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+};
+
+export const SettingsPage = () => {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const { data: health, loading, error, refresh } = useHealthCheck();
+
+  const [dailyGoal, setDailyGoal] = useState(SAMPLE_STUDENT.dailyGoalHours);
+  const [reminders, setReminders] = useState(true);
+  const [streakAlerts, setStreakAlerts] = useState(true);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const memberSince = user?.createdAt
+    ? new Intl.DateTimeFormat('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+      }).format(new Date(user.createdAt))
+    : '—';
+
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    try {
+      await logout();
+      navigate('/login', { replace: true });
+    } finally {
+      setLoggingOut(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow="Account & Preferences"
+        title="Profile & Settings"
+        description="View your authenticated Study Buddy account, manage local preferences, and check live API status."
+        showSampleBadge={false}
+      />
+
+      <div className="grid gap-6 lg:grid-cols-12">
+        {/* Authenticated user profile card */}
+        <Card tone="white" className="p-6 lg:col-span-7 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-lavender-100 font-display text-lg font-extrabold text-lavender-600 shadow-soft">
+                {getInitials(user?.name)}
+              </div>
+              <div>
+                <h2 className="font-display text-xl font-extrabold text-ink-900">
+                  {user?.name || 'Student'}
+                </h2>
+                <Badge color="mint" className="mt-1">
+                  Authenticated Account
+                </Badge>
+              </div>
+            </div>
+
+            <Button variant="peach" size="sm" onClick={handleLogout} disabled={loggingOut}>
+              <LogOut className="h-4 w-4" />
+              {loggingOut ? 'Signing out...' : 'Sign Out'}
+            </Button>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="rounded-2xl border border-lavender-100 bg-cream-50/70 p-4">
+              <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-ink-500">
+                <Mail className="h-3.5 w-3.5 text-lavender-600" />
+                Email Address
+              </p>
+              <p className="mt-1 text-sm font-bold text-ink-900 break-all">{user?.email}</p>
+            </div>
+
+            <div className="rounded-2xl border border-lavender-100 bg-cream-50/70 p-4">
+              <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-ink-500">
+                <GraduationCap className="h-3.5 w-3.5 text-mint-600" />
+                Education Level
+              </p>
+              <p className="mt-1 text-sm font-bold text-ink-900">
+                {LEVEL_LABELS[user?.educationLevel] || user?.educationLevel}
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-lavender-100 bg-cream-50/70 p-4">
+              <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-ink-500">
+                <Calendar className="h-3.5 w-3.5 text-peach-500" />
+                Member Since
+              </p>
+              <p className="mt-1 text-sm font-bold text-ink-900">{memberSince}</p>
+            </div>
+
+            <div className="rounded-2xl border border-lavender-100 bg-cream-50/70 p-4">
+              <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-ink-500">
+                <User className="h-3.5 w-3.5 text-ink-500" />
+                User ID
+              </p>
+              <p className="mt-1 truncate font-mono text-xs font-semibold text-ink-700">
+                {user?.id}
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-2 border-t border-lavender-100">
+            <div className="flex items-center justify-between">
+              <label
+                htmlFor="daily-goal-slider"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-700"
+              >
+                <Target className="h-4 w-4 text-mint-600" />
+                Daily Study Goal (local preview)
+              </label>
+              <span className="font-display text-sm font-extrabold text-lavender-600">
+                {dailyGoal} hours / day
+              </span>
+            </div>
+            <input
+              id="daily-goal-slider"
+              type="range"
+              min="1"
+              max="10"
+              step="0.5"
+              value={dailyGoal}
+              onChange={(e) => setDailyGoal(Number(e.target.value))}
+              className="mt-3 w-full accent-lavender-500"
+            />
+          </div>
+        </Card>
+
+        <Card tone="peach" className="p-6 lg:col-span-5 space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-peach-500 shadow-soft">
+              <Bell className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="font-display text-lg font-bold text-ink-900">Notifications</h2>
+              <p className="text-xs font-semibold text-ink-500">Local alert preferences</p>
+            </div>
+          </div>
+
+          <label className="flex items-center justify-between gap-3 rounded-2xl bg-white/90 p-4 cursor-pointer">
+            <div>
+              <p className="text-sm font-bold text-ink-900">Study Reminders</p>
+              <p className="text-xs font-medium text-ink-500">Upcoming quizzes & focus blocks</p>
+            </div>
+            <input
+              type="checkbox"
+              checked={reminders}
+              onChange={(e) => setReminders(e.target.checked)}
+              className="h-5 w-5 accent-lavender-500"
+            />
+          </label>
+
+          <label className="flex items-center justify-between gap-3 rounded-2xl bg-white/90 p-4 cursor-pointer">
+            <div>
+              <p className="text-sm font-bold text-ink-900">Streak Milestones</p>
+              <p className="text-xs font-medium text-ink-500">Celebrate daily study streaks</p>
+            </div>
+            <input
+              type="checkbox"
+              checked={streakAlerts}
+              onChange={(e) => setStreakAlerts(e.target.checked)}
+              className="h-5 w-5 accent-mint-500"
+            />
+          </label>
+        </Card>
+      </div>
+
+      {/* Live backend health section */}
+      <SystemStatusSection health={health} loading={loading} error={error} onRefresh={refresh} />
+    </div>
+  );
+};

@@ -7,27 +7,177 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum LearnerLevel {
+enum EducationLevel {
   SCHOOL
   COLLEGE
   COMPETITIVE
 }
 
-enum UserRole {
-  STUDENT
-  ADMIN
+enum CompletionStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
 }
 
-// Starter model prepared for upcoming JWT + bcrypt authentication.
+enum StudyPlanStatus {
+  PLANNED
+  IN_PROGRESS
+  COMPLETED
+  SKIPPED
+}
+
+enum QuizDifficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+enum QuestionType {
+  MULTIPLE_CHOICE
+  TRUE_FALSE
+  SHORT_ANSWER
+}
+
 model User {
-  id           String       @id @default(cuid())
-  name         String
-  email        String       @unique
-  passwordHash String
-  learnerLevel LearnerLevel @default(COLLEGE)
-  role         UserRole     @default(STUDENT)
-  createdAt    DateTime     @default(now())
-  updatedAt    DateTime     @updatedAt
+  id             String         @id @default(cuid())
+  name           String
+  email          String         @unique
+  password       String
+  educationLevel EducationLevel @default(COLLEGE)
+  createdAt      DateTime       @default(now())
+
+  subjects   Subject[]
+  studyPlans StudyPlan[]
+  reminders  Reminder[]
 
   @@map("users")
+}
+
+model Subject {
+  id          String  @id @default(cuid())
+  name        String
+  description String?
+  userId      String
+  user        User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  syllabusTopics SyllabusTopic[]
+  studySessions  StudySession[]
+  quizzes        Quiz[]
+  studyMaterials StudyMaterial[]
+  flashcards     Flashcard[]
+
+  @@unique([userId, name])
+  @@index([userId])
+  @@map("subjects")
+}
+
+model SyllabusTopic {
+  id               String           @id @default(cuid())
+  title            String
+  description      String?
+  completionStatus CompletionStatus @default(NOT_STARTED)
+  subjectId        String
+  subject          Subject          @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([subjectId])
+  @@map("syllabus_topics")
+}
+
+model StudyPlan {
+  id              String          @id @default(cuid())
+  date            DateTime
+  plannedDuration Int
+  status          StudyPlanStatus @default(PLANNED)
+  userId          String
+  user            User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, date])
+  @@map("study_plans")
+}
+
+model StudySession {
+  id        String    @id @default(cuid())
+  subjectId String
+  subject   Subject   @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  startTime DateTime
+  endTime   DateTime?
+  duration  Int
+
+  @@index([subjectId, startTime])
+  @@map("study_sessions")
+}
+
+model Quiz {
+  id         String         @id @default(cuid())
+  title      String
+  subjectId  String
+  subject    Subject        @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  difficulty QuizDifficulty @default(MEDIUM)
+
+  questions Question[]
+  attempts  QuizAttempt[]
+
+  @@index([subjectId])
+  @@map("quizzes")
+}
+
+model Question {
+  id            String       @id @default(cuid())
+  questionText  String
+  questionType  QuestionType @default(MULTIPLE_CHOICE)
+  options       Json?
+  correctAnswer String
+  explanation   String?
+  quizId        String
+  quiz          Quiz         @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  @@index([quizId])
+  @@map("questions")
+}
+
+model QuizAttempt {
+  id             String   @id @default(cuid())
+  quizId         String
+  quiz           Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  score          Int
+  totalQuestions Int
+  completedAt    DateTime @default(now())
+
+  @@index([quizId, completedAt])
+  @@map("quiz_attempts")
+}
+
+model StudyMaterial {
+  id        String  @id @default(cuid())
+  fileName  String
+  fileType  String
+  filePath  String
+  subjectId String
+  subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([subjectId])
+  @@map("study_materials")
+}
+
+model Flashcard {
+  id        String  @id @default(cuid())
+  question  String
+  answer    String
+  subjectId String
+  subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+
+  @@index([subjectId])
+  @@map("flashcards")
+}
+
+model Reminder {
+  id           String   @id @default(cuid())
+  title        String
+  reminderTime DateTime
+  completed    Boolean  @default(false)
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, reminderTime])
+  @@map("reminders")
 }
