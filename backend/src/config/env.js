@@ -37,4 +37,15 @@ export const env = {
 
 export const hasDatabaseConfig = () => Boolean(env.databaseUrl);
 export const hasAuthConfig = () => env.jwtSecret.length >= 16;
-export const hasLlmConfig = () => Boolean(env.llmApiKey && env.llmModel);
+export const hasLlmConfig = () => {
+  const provider = (env.llmProvider || 'openai-compatible').toLowerCase();
+  const baseUrl = (env.llmApiBaseUrl || '').toLowerCase();
+  const model = (env.llmModel || '').toLowerCase();
+  const isGemini =
+    provider === 'gemini' ||
+    provider === 'google' ||
+    (baseUrl.includes('generativelanguage.googleapis.com') && !baseUrl.includes('/openai')) ||
+    (!baseUrl && model.startsWith('gemini-'));
+
+  return Boolean(env.llmApiKey && env.llmModel && (isGemini || env.llmApiBaseUrl));
+};

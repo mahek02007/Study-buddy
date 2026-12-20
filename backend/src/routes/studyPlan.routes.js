@@ -5,7 +5,9 @@ import { validateBody, validateParams, validateQuery } from '../middleware/valid
 import { idParamSchema } from '../validators/subject.validator.js';
 import {
   createStudyPlanSchema,
+  generateTimetableSchema,
   listStudyPlansQuerySchema,
+  reorganizeMissedSchema,
   updateStudyPlanSchema,
 } from '../validators/study.validator.js';
 
@@ -14,6 +16,8 @@ const router = Router();
 router.use(requireAuth);
 
 router.get('/', validateQuery(listStudyPlansQuerySchema), studyPlanController.list);
+router.post('/generate', validateBody(generateTimetableSchema), studyPlanController.generate);
+router.post('/reorganize', validateBody(reorganizeMissedSchema), studyPlanController.reorganize);
 router.get('/:id', validateParams(idParamSchema), studyPlanController.getById);
 router.post('/', validateBody(createStudyPlanSchema), studyPlanController.create);
 router.patch(

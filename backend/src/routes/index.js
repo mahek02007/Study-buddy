@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import healthRoutes from './health.routes.js';
 import authRoutes from './auth.routes.js';
+import aiRoutes from './ai.routes.js';
 import subjectRoutes from './subject.routes.js';
 import syllabusTopicRoutes from './syllabusTopic.routes.js';
 import studyPlanRoutes from './studyPlan.routes.js';
@@ -16,6 +17,7 @@ const router = Router();
 
 router.use('/health', healthRoutes);
 router.use('/auth', authRoutes);
+router.use('/ai', aiRoutes);
 router.use('/subjects', subjectRoutes);
 router.use('/syllabus-topics', syllabusTopicRoutes);
 router.use('/study-plans', studyPlanRoutes);

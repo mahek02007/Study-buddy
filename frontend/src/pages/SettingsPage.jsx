@@ -1,13 +1,27 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User, Bell, Target, LogOut, GraduationCap, Mail, Calendar } from 'lucide-react';
+import {
+  User,
+  Bell,
+  Target,
+  LogOut,
+  GraduationCap,
+  Mail,
+  Calendar,
+  Sparkles,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+} from 'lucide-react';
 import { PageHeader } from '../components/common/PageHeader.jsx';
 import { Card } from '../components/common/Card.jsx';
 import { Badge } from '../components/common/Badge.jsx';
 import { Button } from '../components/common/Button.jsx';
 import { SystemStatusSection } from '../components/home/SystemStatusSection.jsx';
 import { useHealthCheck } from '../hooks/useHealthCheck.js';
+import { useAiAction } from '../hooks/useAiAction.js';
 import { useAuth } from '../context/AuthContext.jsx';
+import { fetchAiStatus, testAiConnectionRequest } from '../services/aiService.js';
 import { SAMPLE_STUDENT } from '../data/sampleData.js';
 
 const LEVEL_LABELS = {
@@ -33,6 +47,21 @@ export const SettingsPage = () => {
   const [streakAlerts, setStreakAlerts] = useState(true);
   const [loggingOut, setLoggingOut] = useState(false);
 
+  const [aiStatus, setAiStatus] = useState(null);
+  const {
+    data: aiTestResult,
+    loading: aiTesting,
+    error: aiTestError,
+    isRateLimited: aiRateLimited,
+    execute: runAiConnectionTest,
+  } = useAiAction(testAiConnectionRequest);
+
+  useEffect(() => {
+    fetchAiStatus()
+      .then(setAiStatus)
+      .catch(() => {});
+  }, []);
+
   const memberSince = user?.createdAt
     ? new Intl.DateTimeFormat('en-US', {
         month: 'long',
@@ -56,12 +85,11 @@ export const SettingsPage = () => {
       <PageHeader
         eyebrow="Account & Preferences"
         title="Profile & Settings"
-        description="View your authenticated Study Buddy account, manage local preferences, and check live API status."
+        description="View your authenticated Study Buddy account, test backend AI connectivity, and inspect live API status."
         showSampleBadge={false}
       />
 
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Authenticated user profile card */}
         <Card tone="white" className="p-6 lg:col-span-7 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
@@ -148,46 +176,117 @@ export const SettingsPage = () => {
           </div>
         </Card>
 
-        <Card tone="peach" className="p-6 lg:col-span-5 space-y-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-peach-500 shadow-soft">
-              <Bell className="h-5 w-5" />
+        <div className="space-y-6 lg:col-span-5">
+          {/* Backend AI Connection Test Card */}
+          <Card tone="lavender" className="p-6 space-y-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-lavender-600 shadow-soft">
+                  <Sparkles className="h-5 w-5" />
+                </div>
+                <div>
+                  <h2 className="font-display text-lg font-bold text-ink-900">AI Integration</h2>
+                  <p className="text-xs font-semibold text-ink-500">
+                    Keys stay strictly on backend/.env
+                  </p>
+                </div>
+              </div>
+              <Badge color={aiStatus?.configured ? 'mint' : 'peach'}>
+                {aiStatus?.configured ? 'Configured' : 'Incomplete .env'}
+              </Badge>
             </div>
-            <div>
-              <h2 className="font-display text-lg font-bold text-ink-900">Notifications</h2>
-              <p className="text-xs font-semibold text-ink-500">Local alert preferences</p>
-            </div>
-          </div>
 
-          <label className="flex items-center justify-between gap-3 rounded-2xl bg-white/90 p-4 cursor-pointer">
-            <div>
-              <p className="text-sm font-bold text-ink-900">Study Reminders</p>
-              <p className="text-xs font-medium text-ink-500">Upcoming quizzes & focus blocks</p>
-            </div>
-            <input
-              type="checkbox"
-              checked={reminders}
-              onChange={(e) => setReminders(e.target.checked)}
-              className="h-5 w-5 accent-lavender-500"
-            />
-          </label>
+            {aiStatus && (
+              <div className="rounded-2xl bg-white/85 p-3.5 text-xs font-semibold text-ink-700 space-y-1">
+                <p>Mode: {aiStatus.resolvedMode}</p>
+                <p>
+                  API Key: {aiStatus.apiKeyConfigured ? 'Set' : 'Missing'} · Model:{' '}
+                  {aiStatus.modelConfigured ? 'Set' : 'Missing'}
+                </p>
+              </div>
+            )}
 
-          <label className="flex items-center justify-between gap-3 rounded-2xl bg-white/90 p-4 cursor-pointer">
-            <div>
-              <p className="text-sm font-bold text-ink-900">Streak Milestones</p>
-              <p className="text-xs font-medium text-ink-500">Celebrate daily study streaks</p>
+            <Button
+              onClick={() => runAiConnectionTest().catch(() => {})}
+              disabled={aiTesting}
+              className="w-full"
+            >
+              {aiTesting ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Testing LLM Connection...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="h-4 w-4" />
+                  Test AI Connection
+                </>
+              )}
+            </Button>
+
+            {aiTestResult && (
+              <div className="flex items-start gap-2.5 rounded-2xl border border-mint-200 bg-mint-50 p-3.5 text-xs font-bold text-mint-600">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
+                <div>
+                  <p>
+                    Connected to {aiTestResult.provider} ({aiTestResult.model}) in{' '}
+                    {aiTestResult.latencyMs} ms
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {aiTestError && (
+              <div className="flex items-start gap-2.5 rounded-2xl border border-peach-200 bg-peach-50 p-3.5 text-xs font-bold text-ink-700">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-peach-500" />
+                <span>
+                  {aiRateLimited ? 'Rate limit reached: ' : ''}
+                  {aiTestError}
+                </span>
+              </div>
+            )}
+          </Card>
+
+          <Card tone="peach" className="p-6 space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-peach-500 shadow-soft">
+                <Bell className="h-5 w-5" />
+              </div>
+              <div>
+                <h2 className="font-display text-lg font-bold text-ink-900">Notifications</h2>
+                <p className="text-xs font-semibold text-ink-500">Local alert preferences</p>
+              </div>
             </div>
-            <input
-              type="checkbox"
-              checked={streakAlerts}
-              onChange={(e) => setStreakAlerts(e.target.checked)}
-              className="h-5 w-5 accent-mint-500"
-            />
-          </label>
-        </Card>
+
+            <label className="flex items-center justify-between gap-3 rounded-2xl bg-white/90 p-4 cursor-pointer">
+              <div>
+                <p className="text-sm font-bold text-ink-900">Study Reminders</p>
+                <p className="text-xs font-medium text-ink-500">Upcoming quizzes & focus blocks</p>
+              </div>
+              <input
+                type="checkbox"
+                checked={reminders}
+                onChange={(e) => setReminders(e.target.checked)}
+                className="h-5 w-5 accent-lavender-500"
+              />
+            </label>
+
+            <label className="flex items-center justify-between gap-3 rounded-2xl bg-white/90 p-4 cursor-pointer">
+              <div>
+                <p className="text-sm font-bold text-ink-900">Streak Milestones</p>
+                <p className="text-xs font-medium text-ink-500">Celebrate daily study streaks</p>
+              </div>
+              <input
+                type="checkbox"
+                checked={streakAlerts}
+                onChange={(e) => setStreakAlerts(e.target.checked)}
+                className="h-5 w-5 accent-mint-500"
+              />
+            </label>
+          </Card>
+        </div>
       </div>
 
-      {/* Live backend health section */}
       <SystemStatusSection health={health} loading={loading} error={error} onRefresh={refresh} />
     </div>
   );

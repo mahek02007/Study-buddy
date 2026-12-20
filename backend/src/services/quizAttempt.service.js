@@ -15,7 +15,9 @@ export const listQuizAttempts = async (userId, { quizId } = {}) => {
         select: {
           id: true,
           title: true,
+          topicTitle: true,
           difficulty: true,
+          questionType: true,
           subject: { select: { id: true, name: true } },
         },
       },
@@ -27,7 +29,18 @@ export const getQuizAttemptById = async (userId, id) => {
   const prisma = requireDb();
   const attempt = await prisma.quizAttempt.findFirst({
     where: { id, quiz: { subject: { userId } } },
-    include: { quiz: { select: { id: true, title: true, difficulty: true } } },
+    include: {
+      quiz: {
+        select: {
+          id: true,
+          title: true,
+          topicTitle: true,
+          difficulty: true,
+          questionType: true,
+          subject: { select: { id: true, name: true } },
+        },
+      },
+    },
   });
   if (!attempt) {
     throw new ApiError(404, 'Quiz attempt not found.');
@@ -38,7 +51,14 @@ export const getQuizAttemptById = async (userId, id) => {
 export const createQuizAttempt = async (userId, data) => {
   const prisma = requireDb();
   await ensureUserOwnsQuiz(prisma, data.quizId, userId);
-  return prisma.quizAttempt.create({ data });
+  const percentage =
+    data.totalQuestions > 0 ? Math.round((data.score / data.totalQuestions) * 100) : 0;
+  return prisma.quizAttempt.create({
+    data: {
+      ...data,
+      percentage,
+    },
+  });
 };
 
 export const deleteQuizAttempt = async (userId, id) => {

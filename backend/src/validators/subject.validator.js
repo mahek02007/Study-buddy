@@ -18,6 +18,7 @@ export const idParamSchema = z.object({
 });
 
 export const completionStatusEnum = z.enum(['NOT_STARTED', 'IN_PROGRESS', 'COMPLETED']);
+export const topicDifficultyEnum = z.enum(['EASY', 'MEDIUM', 'HARD']);
 
 export const createSubjectSchema = z.object({
   name: z.string().trim().min(1, 'Subject name is required.').max(120),
@@ -43,6 +44,7 @@ export const createSyllabusTopicSchema = z.object({
   chapter: optionalNullableString(150),
   title: z.string().trim().min(1, 'Topic title is required.').max(200),
   description: optionalNullableString(2000),
+  difficulty: topicDifficultyEnum.optional().default('MEDIUM'),
   completionStatus: completionStatusEnum.optional().default('NOT_STARTED'),
   orderIndex: z.coerce.number().int().min(0).optional().default(0),
   subjectId: z.string().trim().min(1, 'subjectId is required.'),
@@ -53,6 +55,7 @@ export const updateSyllabusTopicSchema = z
     chapter: optionalNullableString(150),
     title: z.string().trim().min(1, 'Topic title cannot be empty.').max(200).optional(),
     description: optionalNullableString(2000),
+    difficulty: topicDifficultyEnum.optional(),
     completionStatus: completionStatusEnum.optional(),
     orderIndex: z.coerce.number().int().min(0).optional(),
   })

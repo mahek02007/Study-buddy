@@ -18,6 +18,28 @@ export const getById = async (req, res, next) => {
   }
 };
 
+export const generate = async (req, res, next) => {
+  try {
+    const quiz = await quizService.generateAndSaveQuiz(req.user, req.validatedBody);
+    res.status(201).json({ success: true, data: quiz });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const submit = async (req, res, next) => {
+  try {
+    const attempt = await quizService.submitQuizAttempt(
+      req.user,
+      req.validatedParams.id,
+      req.validatedBody,
+    );
+    res.status(201).json({ success: true, data: attempt });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const create = async (req, res, next) => {
   try {
     const item = await quizService.createQuiz(req.user.id, req.validatedBody);
