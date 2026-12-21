@@ -3,12 +3,18 @@ import { Card } from '../common/Card.jsx';
 import { Badge } from '../common/Badge.jsx';
 import { StudyMascot } from '../illustrations/StudyMascot.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
-import { SAMPLE_STUDENT } from '../../data/sampleData.js';
+
+const MOTIVATIONAL_QUOTE = 'Small daily focus sessions build unstoppable momentum.';
+
+const getStoredDailyGoal = () => {
+  const raw = Number(localStorage.getItem('sb_daily_goal_hours'));
+  return Number.isFinite(raw) && raw >= 1 && raw <= 10 ? raw : 4;
+};
 
 export const WelcomeBanner = ({ todayHours = 0 }) => {
   const { user } = useAuth();
   const firstName = user?.name?.trim().split(/\s+/)[0] || '';
-  const dailyGoalHours = SAMPLE_STUDENT.dailyGoalHours;
+  const dailyGoalHours = getStoredDailyGoal();
   const goalPct = Math.min(100, Math.round((todayHours / dailyGoalHours) * 100));
   const radius = 38;
   const circumference = 2 * Math.PI * radius;
@@ -31,7 +37,7 @@ export const WelcomeBanner = ({ todayHours = 0 }) => {
           <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-white bg-white/80 p-3.5 shadow-soft backdrop-blur-sm max-w-xl">
             <Quote className="mt-0.5 h-4 w-4 shrink-0 text-lavender-500" />
             <p className="text-xs sm:text-sm font-semibold leading-relaxed text-ink-700">
-              {SAMPLE_STUDENT.motivationalQuote}
+              {MOTIVATIONAL_QUOTE}
             </p>
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-4">

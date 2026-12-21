@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -17,7 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { cn } from '../../utils/cn.js';
-import { SAMPLE_STUDENT } from '../../data/sampleData.js';
+import { fetchAnalyticsOverview } from '../../services/productivityService.js';
 
 export const SIDEBAR_ITEMS = [
   { label: 'Dashboard', to: '/', icon: LayoutDashboard, end: true },
@@ -35,6 +36,14 @@ export const SIDEBAR_ITEMS = [
 ];
 
 export const Sidebar = ({ mobileOpen, onClose }) => {
+  const [streakDays, setStreakDays] = useState(0);
+
+  useEffect(() => {
+    fetchAnalyticsOverview()
+      .then((data) => setStreakDays(data?.summary?.currentStreakDays ?? 0))
+      .catch(() => {});
+  }, []);
+
   const navContent = (
     <div className="flex h-full flex-col bg-white/95 backdrop-blur-md border-r border-lavender-100">
       <div className="flex h-18 items-center justify-between px-5 border-b border-lavender-100/70">
@@ -87,8 +96,10 @@ export const Sidebar = ({ mobileOpen, onClose }) => {
               <Flame className="h-5 w-5 fill-peach-400 text-peach-500" />
             </div>
             <div>
-              <p className="font-display text-sm font-extrabold text-ink-900">{SAMPLE_STUDENT.currentStreakDays}-day streak</p>
-              <p className="text-[11px] font-semibold text-ink-500">Sample goal progress</p>
+              <p className="font-display text-sm font-extrabold text-ink-900">
+                {streakDays} day{streakDays === 1 ? '' : 's'} streak
+              </p>
+              <p className="text-[11px] font-semibold text-ink-500">Live study streak</p>
             </div>
           </div>
           <NavLink to="/focus" onClick={onClose} className="mt-3 block w-full rounded-xl bg-white px-3 py-2 text-center text-xs font-bold text-peach-500 shadow-soft transition-colors hover:bg-peach-100">
@@ -105,7 +116,7 @@ export const Sidebar = ({ mobileOpen, onClose }) => {
         <div className="sticky top-0 h-screen">{navContent}</div>
       </aside>
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
           <div className="absolute inset-0 bg-ink-900/25 backdrop-blur-xs" onClick={onClose} aria-hidden="true" />
           <aside className="relative h-full w-72 max-w-[85vw] shadow-float">{navContent}</aside>
         </div>

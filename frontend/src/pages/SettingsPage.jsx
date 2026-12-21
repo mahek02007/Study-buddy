@@ -22,7 +22,16 @@ import { useHealthCheck } from '../hooks/useHealthCheck.js';
 import { useAiAction } from '../hooks/useAiAction.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { fetchAiStatus, testAiConnectionRequest } from '../services/aiService.js';
-import { SAMPLE_STUDENT } from '../data/sampleData.js';
+
+const getStoredBool = (key, fallback) => {
+  const val = localStorage.getItem(key);
+  return val === null ? fallback : val === 'true';
+};
+
+const getStoredDailyGoal = () => {
+  const raw = Number(localStorage.getItem('sb_daily_goal_hours'));
+  return Number.isFinite(raw) && raw >= 1 && raw <= 10 ? raw : 4;
+};
 
 const LEVEL_LABELS = {
   SCHOOL: 'School Student',
@@ -42,9 +51,9 @@ export const SettingsPage = () => {
   const navigate = useNavigate();
   const { data: health, loading, error, refresh } = useHealthCheck();
 
-  const [dailyGoal, setDailyGoal] = useState(SAMPLE_STUDENT.dailyGoalHours);
-  const [reminders, setReminders] = useState(true);
-  const [streakAlerts, setStreakAlerts] = useState(true);
+  const [dailyGoal, setDailyGoal] = useState(getStoredDailyGoal);
+  const [reminders, setReminders] = useState(() => getStoredBool('sb_pref_reminders', true));
+  const [streakAlerts, setStreakAlerts] = useState(() => getStoredBool('sb_pref_streak_alerts', true));
   const [loggingOut, setLoggingOut] = useState(false);
 
   const [aiStatus, setAiStatus] = useState(null);
@@ -170,7 +179,11 @@ export const SettingsPage = () => {
               max="10"
               step="0.5"
               value={dailyGoal}
-              onChange={(e) => setDailyGoal(Number(e.target.value))}
+              onChange={(e) => {
+                const val = Number(e.target.value);
+                setDailyGoal(val);
+                localStorage.setItem('sb_daily_goal_hours', String(val));
+              }}
               className="mt-3 w-full accent-lavender-500"
             />
           </div>
@@ -266,7 +279,10 @@ export const SettingsPage = () => {
               <input
                 type="checkbox"
                 checked={reminders}
-                onChange={(e) => setReminders(e.target.checked)}
+                onChange={(e) => {
+                  setReminders(e.target.checked);
+                  localStorage.setItem('sb_pref_reminders', String(e.target.checked));
+                }}
                 className="h-5 w-5 accent-lavender-500"
               />
             </label>
@@ -279,7 +295,10 @@ export const SettingsPage = () => {
               <input
                 type="checkbox"
                 checked={streakAlerts}
-                onChange={(e) => setStreakAlerts(e.target.checked)}
+                onChange={(e) => {
+                  setStreakAlerts(e.target.checked);
+                  localStorage.setItem('sb_pref_streak_alerts', String(e.target.checked));
+                }}
                 className="h-5 w-5 accent-mint-500"
               />
             </label>
