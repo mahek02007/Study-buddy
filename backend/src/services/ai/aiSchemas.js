@@ -2,6 +2,11 @@ import { z } from 'zod';
 
 // --- Outgoing LLM Response Validation Schemas ---
 
+const stringArrayDefaultEmpty = z.preprocess(
+  (val) => (val === null || val === undefined ? [] : val),
+  z.array(z.string().trim()).default([]),
+);
+
 export const quizQuestionAiSchema = z.object({
   questionText: z.string().trim().min(5),
   questionType: z.enum(['MULTIPLE_CHOICE', 'TRUE_FALSE', 'SHORT_ANSWER']).default('MULTIPLE_CHOICE'),
@@ -23,18 +28,41 @@ export const answerEvaluationResponseSchema = z.object({
   improvedAnswer: z.string().trim().min(1),
 });
 
-export const tutorResponseSchema = z.object({
-  explanation: z.string().trim().min(5),
-  stepByStepBreakdown: z.array(z.string().trim().min(1)).default([]),
-  analogy: z.string().trim().nullable().optional(),
-  quickCheckQuestion: z.string().trim().nullable().optional(),
-  followUpSuggestions: z.array(z.string().trim().min(1)).default([]),
+const score0to100 = z.coerce.number().min(0).max(100);
+
+export const descriptiveEvaluationAiResponseSchema = z.object({
+  estimatedMarks: z.coerce.number().min(0),
+  criteriaScores: z.object({
+    relevance: score0to100,
+    factualAccuracy: score0to100,
+    keywordCoverage: score0to100,
+    completeness: score0to100,
+    clarityAndStructure: score0to100,
+  }),
+  keywordAnalysis: z.object({
+    covered: stringArrayDefaultEmpty,
+    missing: stringArrayDefaultEmpty,
+  }),
+  strengths: stringArrayDefaultEmpty,
+  missingPoints: stringArrayDefaultEmpty,
+  suggestions: stringArrayDefaultEmpty,
+  overallFeedback: z.string().trim().min(5),
+  improvedSampleAnswer: z.string().trim().min(5),
 });
 
-const stringArrayDefaultEmpty = z.preprocess(
-  (val) => (val === null || val === undefined ? [] : val),
-  z.array(z.string().trim()).default([]),
-);
+export const tutorResponseSchema = z.object({
+  explanation: z.string().trim().min(5),
+  examples: stringArrayDefaultEmpty,
+  stepByStepBreakdown: stringArrayDefaultEmpty,
+  analogy: z.string().trim().nullable().optional(),
+  quickCheckQuestion: z.string().trim().nullable().optional(),
+  followUpSuggestions: stringArrayDefaultEmpty,
+  notFoundInSource: z.boolean().optional().default(false),
+  citedPassageIndices: z.preprocess(
+    (val) => (val === null || val === undefined ? [] : val),
+    z.array(z.coerce.number().int().min(1)).default([]),
+  ),
+});
 
 export const generatedNotesResponseSchema = z.object({
   title: z.string().trim().min(2),
@@ -47,6 +75,18 @@ export const generatedNotesResponseSchema = z.object({
       }),
     )
     .min(1),
+  definitions: z.preprocess(
+    (val) => (val === null || val === undefined ? [] : val),
+    z
+      .array(
+        z.object({
+          term: z.string().trim().min(1),
+          definition: z.string().trim().min(1),
+        }),
+      )
+      .default([]),
+  ),
+  examples: stringArrayDefaultEmpty,
   formulasOrRules: stringArrayDefaultEmpty,
   examTips: stringArrayDefaultEmpty,
 });
@@ -101,8 +141,11 @@ export const evaluateAnswerRequestSchema = z.object({
 export const tutorRequestSchema = z.object({
   subjectId: z.string().trim().min(1).optional(),
   subjectName: z.string().trim().min(1).max(120).optional(),
+  syllabusTopicId: z.string().trim().min(1).optional(),
+  materialId: z.string().trim().min(1).optional(),
   topicTitle: z.string().trim().max(200).optional(),
   question: z.string().trim().min(2, 'Please enter a question.').max(3000),
+  strictSourceMode: z.boolean().optional().default(false),
   educationLevel: educationLevelEnum.optional(),
   conversationHistory: z
     .array(
@@ -111,26 +154,40 @@ export const tutorRequestSchema = z.object({
         text: z.string().trim().min(1).max(2000),
       }),
     )
-    .max(10)
+    .max(12)
     .optional()
     .default([]),
   sourceText: z.string().trim().max(12000).optional(),
 });
 
-export const generateNotesRequestSchema = z.object({
-  subjectId: z.string().trim().min(1).optional(),
-  subjectName: z.string().trim().min(1).max(120).optional(),
-  topicTitle: z.string().trim().min(2, 'topicTitle is required.').max(200),
-  style: z.enum(['CONCISE', 'DETAILED', 'EXAM_CHEATSHEET']).optional().default('CONCISE'),
-  educationLevel: educationLevelEnum.optional(),
-  sourceText: z.string().trim().max(12000).optional(),
-});
+export const generateNotesRequestSchema = z
+  .object({
+    subjectId: z.string().trim().min(1).optional(),
+    subjectName: z.string().trim().min(1).max(120).optional(),
+    syllabusTopicId: z.string().trim().min(1).optional(),
+    materialId: z.string().trim().min(1).optional(),
+    topicTitle: z.string().trim().min(2).max(200).optional(),
+    style: z.enum(['CONCISE', 'DETAILED', 'EXAM_CHEATSHEET']).optional().default('CONCISE'),
+    educationLevel: educationLevelEnum.optional(),
+    sourceText: z.string().trim().max(12000).optional(),
+  })
+  .refine((data) => Boolean(data.topicTitle || data.syllabusTopicId || data.materialId || data.subjectId), {
+    message: 'Provide a topicTitle, syllabusTopicId, materialId, or subjectId.',
+    path: ['topicTitle'],
+  });
 
-export const generateFlashcardsRequestSchema = z.object({
-  subjectId: z.string().trim().min(1).optional(),
-  subjectName: z.string().trim().min(1).max(120).optional(),
-  topicTitle: z.string().trim().min(2, 'topicTitle is required.').max(200),
-  cardCount: z.coerce.number().int().min(1).max(20).optional().default(6),
-  educationLevel: educationLevelEnum.optional(),
-  sourceText: z.string().trim().max(12000).optional(),
-});
+export const generateFlashcardsRequestSchema = z
+  .object({
+    subjectId: z.string().trim().min(1).optional(),
+    subjectName: z.string().trim().min(1).max(120).optional(),
+    syllabusTopicId: z.string().trim().min(1).optional(),
+    materialId: z.string().trim().min(1).optional(),
+    topicTitle: z.string().trim().min(2).max(200).optional(),
+    cardCount: z.coerce.number().int().min(1).max(20).optional().default(6),
+    educationLevel: educationLevelEnum.optional(),
+    sourceText: z.string().trim().max(12000).optional(),
+  })
+  .refine((data) => Boolean(data.topicTitle || data.syllabusTopicId || data.materialId || data.subjectId), {
+    message: 'Provide a topicTitle, syllabusTopicId, materialId, or subjectId.',
+    path: ['topicTitle'],
+  });

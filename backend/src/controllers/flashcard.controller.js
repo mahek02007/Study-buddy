@@ -27,6 +27,15 @@ export const create = async (req, res, next) => {
   }
 };
 
+export const generate = async (req, res, next) => {
+  try {
+    const cards = await flashcardService.generateAndSaveFlashcards(req.user, req.validatedBody);
+    res.status(201).json({ success: true, data: cards });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const update = async (req, res, next) => {
   try {
     const item = await flashcardService.updateFlashcard(

@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
-import { BookMarked, Sparkles, Timer, ClipboardCheck, ArrowRight } from 'lucide-react';
+import { BookMarked, Sparkles, FileCheck2, ClipboardCheck, ArrowRight } from 'lucide-react';
 import { cn } from '../../utils/cn.js';
 
 const ACTIONS = [
   { label: 'Subjects & Syllabus', hint: 'Manage chapters & PDFs', to: '/subjects', icon: BookMarked, cardClass: 'bg-cream-100 border-cream-200 hover:bg-cream-200/60', iconClass: 'bg-white text-ink-700' },
-  { label: 'Ask AI Tutor', hint: 'Preview chat layout', to: '/tutor', icon: Sparkles, cardClass: 'bg-lavender-50 border-lavender-200 hover:bg-lavender-100/80', iconClass: 'bg-white text-lavender-600' },
-  { label: 'Start Focus Timer', hint: '25-min Pomodoro', to: '/focus', icon: Timer, cardClass: 'bg-peach-50 border-peach-200 hover:bg-peach-100/80', iconClass: 'bg-white text-peach-500' },
-  { label: 'Take a Quiz', hint: 'Try sample quiz', to: '/quizzes', icon: ClipboardCheck, cardClass: 'bg-mint-50 border-mint-200 hover:bg-mint-100/80', iconClass: 'bg-white text-mint-600' },
+  { label: 'Ask AI Tutor', hint: 'Grounded Q&A chat', to: '/tutor', icon: Sparkles, cardClass: 'bg-lavender-50 border-lavender-200 hover:bg-lavender-100/80', iconClass: 'bg-white text-lavender-600' },
+  { label: 'Answer Evaluator', hint: 'AI marks & feedback', to: '/evaluate', icon: FileCheck2, cardClass: 'bg-peach-50 border-peach-200 hover:bg-peach-100/80', iconClass: 'bg-white text-peach-500' },
+  { label: 'Take a Quiz', hint: 'Generate AI quiz', to: '/quizzes', icon: ClipboardCheck, cardClass: 'bg-mint-50 border-mint-200 hover:bg-mint-100/80', iconClass: 'bg-white text-mint-600' },
 ];
 
 export const QuickActions = () => (

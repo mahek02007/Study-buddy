@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Bell, Menu, ChevronDown, Settings, Sparkles, LogOut } from 'lucide-react';
-import { SAMPLE_NOTIFICATIONS } from '../../data/sampleData.js';
+import { Bell, Menu, ChevronDown, Settings, Sparkles, LogOut, Timer } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
+import { useFocusTimer } from '../../context/FocusTimerContext.jsx';
+import { useReminders } from '../../context/ReminderContext.jsx';
 import { cn } from '../../utils/cn.js';
 
 const getTimeGreeting = () => {
@@ -25,19 +26,22 @@ const LEVEL_LABELS = {
   COMPETITIVE: 'Competitive Exam',
 };
 
+const formatTimer = (s) =>
+  `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+
 export const TopBar = ({ onOpenSidebar }) => {
   const { user, logout } = useAuth();
+  const { running, secondsLeft, mode } = useFocusTimer();
+  const { upcomingReminders } = useReminders();
   const navigate = useNavigate();
 
   const [notifOpen, setNotifOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
-  const [notifications, setNotifications] = useState(SAMPLE_NOTIFICATIONS);
   const [loggingOut, setLoggingOut] = useState(false);
 
   const notifRef = useRef(null);
   const profileRef = useRef(null);
 
-  const unreadCount = notifications.filter((n) => n.unread).length;
   const firstName = user?.name?.trim().split(/\s+/)[0] || 'Student';
   const educationLabel = LEVEL_LABELS[user?.educationLevel] || 'Learner';
 
@@ -53,10 +57,6 @@ export const TopBar = ({ onOpenSidebar }) => {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
-
-  const markAllRead = () => {
-    setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
-  };
 
   const handleLogout = async () => {
     setLoggingOut(true);
@@ -78,7 +78,6 @@ export const TopBar = ({ onOpenSidebar }) => {
   return (
     <header className="sticky top-0 z-30 h-18 border-b border-lavender-100/80 bg-white/80 backdrop-blur-md">
       <div className="flex h-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Left: mobile menu + greeting */}
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
@@ -99,8 +98,22 @@ export const TopBar = ({ onOpenSidebar }) => {
           </div>
         </div>
 
-        {/* Right: Quick AI link, notifications, profile */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          {running && (
+            <Link
+              to="/focus"
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-2xl border px-3 py-1.5 text-xs font-extrabold shadow-soft',
+                mode === 'FOCUS'
+                  ? 'border-lavender-200 bg-lavender-100 text-lavender-600'
+                  : 'border-mint-200 bg-mint-100 text-mint-600',
+              )}
+            >
+              <Timer className="h-3.5 w-3.5 animate-pulse" />
+              {formatTimer(secondsLeft)}
+            </Link>
+          )}
+
           <Link
             to="/tutor"
             className="hidden md:inline-flex items-center gap-1.5 rounded-2xl bg-lavender-100 px-3.5 py-2 text-xs font-bold text-lavender-600 transition-colors hover:bg-lavender-200/80"
@@ -109,7 +122,7 @@ export const TopBar = ({ onOpenSidebar }) => {
             Ask AI Tutor
           </Link>
 
-          {/* Notifications dropdown */}
+          {/* Upcoming Reminders dropdown */}
           <div className="relative" ref={notifRef}>
             <button
               type="button"
@@ -118,13 +131,13 @@ export const TopBar = ({ onOpenSidebar }) => {
                 setProfileOpen(false);
               }}
               className="relative flex h-10 w-10 items-center justify-center rounded-2xl border border-lavender-100 bg-white text-ink-700 transition-colors hover:bg-lavender-50 cursor-pointer"
-              aria-label="Notifications"
+              aria-label="Upcoming reminders"
               aria-expanded={notifOpen}
             >
               <Bell className="h-4.5 w-4.5" />
-              {unreadCount > 0 && (
+              {upcomingReminders.length > 0 && (
                 <span className="absolute -right-0.5 -top-0.5 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-peach-400 px-1 text-[10px] font-extrabold text-white ring-2 ring-white">
-                  {unreadCount}
+                  {upcomingReminders.length}
                 </span>
               )}
             </button>
@@ -133,41 +146,49 @@ export const TopBar = ({ onOpenSidebar }) => {
               <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-3xl border border-lavender-100 bg-white p-4 shadow-float">
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-lavender-100">
                   <div>
-                    <p className="font-display text-sm font-bold text-ink-900">Notifications</p>
-                    <p className="text-[11px] font-semibold text-ink-500">Sample alerts preview</p>
+                    <p className="font-display text-sm font-bold text-ink-900">Upcoming Reminders</p>
+                    <p className="text-[11px] font-semibold text-ink-500">
+                      {upcomingReminders.length} active reminder(s)
+                    </p>
                   </div>
-                  {unreadCount > 0 && (
-                    <button
-                      type="button"
-                      onClick={markAllRead}
-                      className="text-xs font-bold text-lavender-600 hover:underline cursor-pointer"
-                    >
-                      Mark all read
-                    </button>
-                  )}
+                  <Link
+                    to="/reminders"
+                    onClick={() => setNotifOpen(false)}
+                    className="text-xs font-bold text-lavender-600 hover:underline"
+                  >
+                    Manage all
+                  </Link>
                 </div>
 
-                <ul className="mt-3 space-y-2.5">
-                  {notifications.map((item) => (
-                    <li
-                      key={item.id}
-                      className={cn(
-                        'rounded-2xl border p-3 transition-colors',
-                        item.unread
-                          ? 'border-lavender-200 bg-lavender-50/60'
-                          : 'border-cream-200 bg-cream-50/60',
-                      )}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <p className="text-xs font-bold text-ink-900">{item.title}</p>
-                        <span className="text-[10px] font-semibold text-ink-500 shrink-0">
-                          {item.time}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-xs font-medium text-ink-700">{item.detail}</p>
-                    </li>
-                  ))}
-                </ul>
+                {upcomingReminders.length === 0 ? (
+                  <p className="py-5 text-center text-xs font-semibold text-ink-500">
+                    No upcoming reminders scheduled.
+                  </p>
+                ) : (
+                  <ul className="mt-3 max-h-64 space-y-2 overflow-y-auto">
+                    {upcomingReminders.slice(0, 5).map((item) => (
+                      <li
+                        key={item.id}
+                        className="rounded-2xl border border-lavender-100 bg-cream-50/60 p-3"
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <p className="text-xs font-bold text-ink-900">{item.title}</p>
+                          <span className="text-[10px] font-bold text-lavender-600 shrink-0">
+                            {item.reminderType}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-[11px] font-semibold text-ink-500">
+                          {new Intl.DateTimeFormat('en-US', {
+                            month: 'short',
+                            day: 'numeric',
+                            hour: 'numeric',
+                            minute: '2-digit',
+                          }).format(new Date(item.reminderTime))}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
             )}
           </div>

@@ -8,6 +8,7 @@ import {
 import { ensureUserOwnsSubject } from '../utils/ownership.js';
 import { extractPdfText } from '../utils/pdfExtractor.js';
 import { requireDb } from '../utils/requireDb.js';
+import { indexMaterialChunks } from './ai/ragRetriever.js';
 
 const MATERIAL_SELECT = {
   id: true,
@@ -103,9 +104,12 @@ export const uploadPdfMaterial = async (userId, subjectId, file) => {
       select: MATERIAL_SELECT,
     });
 
+    const chunkCount = text ? await indexMaterialChunks(prisma, material.id, text) : 0;
+
     return {
       ...material,
       pageCount,
+      chunkCount,
     };
   } catch (error) {
     await deleteMaterialFile(storedRelativePath);

@@ -5,10 +5,11 @@ import { StudyMascot } from '../illustrations/StudyMascot.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { SAMPLE_STUDENT } from '../../data/sampleData.js';
 
-export const WelcomeBanner = () => {
+export const WelcomeBanner = ({ todayHours = 0 }) => {
   const { user } = useAuth();
   const firstName = user?.name?.trim().split(/\s+/)[0] || '';
-  const goalPct = Math.round((SAMPLE_STUDENT.completedGoalHours / SAMPLE_STUDENT.dailyGoalHours) * 100);
+  const dailyGoalHours = SAMPLE_STUDENT.dailyGoalHours;
+  const goalPct = Math.min(100, Math.round((todayHours / dailyGoalHours) * 100));
   const radius = 38;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference - (goalPct / 100) * circumference;
@@ -22,7 +23,7 @@ export const WelcomeBanner = () => {
               <Sparkles className="h-3.5 w-3.5" />
               {firstName ? `${firstName}’s Workspace` : 'Study Buddy Dashboard'}
             </Badge>
-            <Badge color="mint">Sample preview metrics</Badge>
+            <Badge color="mint">Live PostgreSQL Workspace</Badge>
           </div>
           <h1 className="mt-4 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink-900">
             Hey, ready to learn today?
@@ -51,12 +52,12 @@ export const WelcomeBanner = () => {
                 />
               </svg>
               <div>
-                <p className="text-xs font-bold uppercase tracking-wide text-mint-600">Daily Goal · {goalPct}%</p>
+                <p className="text-xs font-bold uppercase tracking-wide text-mint-600">Today’s Focus · {goalPct}%</p>
                 <p className="font-display text-lg font-extrabold text-ink-900">
-                  {SAMPLE_STUDENT.completedGoalHours} / {SAMPLE_STUDENT.dailyGoalHours} hrs
+                  {todayHours} / {dailyGoalHours} hrs
                 </p>
                 <p className="text-[11px] font-semibold text-ink-500">
-                  {(SAMPLE_STUDENT.dailyGoalHours - SAMPLE_STUDENT.completedGoalHours).toFixed(1)} hrs left today
+                  {Math.max(0, dailyGoalHours - todayHours).toFixed(1)} hrs left today
                 </p>
               </div>
             </div>

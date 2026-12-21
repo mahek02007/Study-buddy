@@ -50,6 +50,24 @@ enum QuestionType {
   SHORT_ANSWER
 }
 
+enum TutorMessageRole {
+  USER
+  ASSISTANT
+}
+
+enum FlashcardStatus {
+  NEW
+  NEEDS_REVISION
+  KNOWN
+}
+
+enum ReminderType {
+  STUDY
+  REVISION
+  EXAM
+  CUSTOM
+}
+
 model User {
   id             String         @id @default(cuid())
   name           String
@@ -58,9 +76,12 @@ model User {
   educationLevel EducationLevel @default(COLLEGE)
   createdAt      DateTime       @default(now())
 
-  subjects   Subject[]
-  studyPlans StudyPlan[]
-  reminders  Reminder[]
+  subjects          Subject[]
+  studyPlans         StudyPlan[]
+  reminders          Reminder[]
+  answerEvaluations  AnswerEvaluation[]
+  tutorConversations TutorConversation[]
+  notes              Note[]
 
   @@map("users")
 }
@@ -79,8 +100,12 @@ model Subject {
   studySessions  StudySession[]
   studyPlans     StudyPlan[]
   quizzes        Quiz[]
-  studyMaterials StudyMaterial[]
-  flashcards     Flashcard[]
+  studyMaterials    StudyMaterial[]
+  flashcards         Flashcard[]
+  notes              Note[]
+  reminders          Reminder[]
+  answerEvaluations  AnswerEvaluation[]
+  tutorConversations TutorConversation[]
 
   @@unique([userId, name])
   @@index([userId])
@@ -97,8 +122,11 @@ model SyllabusTopic {
   orderIndex       Int              @default(0)
   createdAt        DateTime         @default(now())
   subjectId        String
-  subject          Subject          @relation(fields: [subjectId], references: [id], onDelete: Cascade)
-  studyPlans       StudyPlan[]
+  subject          Subject            @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  studyPlans         StudyPlan[]
+  answerEvaluations  AnswerEvaluation[]
+  tutorConversations TutorConversation[]
+  notes              Note[]
 
   @@index([subjectId])
   @@map("syllabus_topics")
@@ -194,40 +222,169 @@ model QuizAttempt {
 }
 
 model StudyMaterial {
-  id            String   @id @default(cuid())
-  fileName      String
-  fileType      String
-  filePath      String
-  fileSize      Int      @default(0)
-  extractedText String?
-  createdAt     DateTime @default(now())
-  subjectId     String
-  subject       Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
-  quizzes       Quiz[]
+  id                 String               @id @default(cuid())
+  fileName           String
+  fileType           String
+  filePath           String
+  fileSize           Int                  @default(0)
+  extractedText      String?
+  createdAt          DateTime             @default(now())
+  subjectId          String
+  subject            Subject              @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  quizzes            Quiz[]
+  chunks             StudyMaterialChunk[]
+  tutorConversations TutorConversation[]
+  notes              Note[]
+  flashcards         Flashcard[]
 
   @@index([subjectId])
   @@map("study_materials")
 }
 
+model StudyMaterialChunk {
+  id         String        @id @default(cuid())
+  materialId String
+  material   StudyMaterial @relation(fields: [materialId], references: [id], onDelete: Cascade)
+  chunkIndex Int
+  content    String
+  wordCount  Int           @default(0)
+  createdAt  DateTime      @default(now())
+
+  @@unique([materialId, chunkIndex])
+  @@index([materialId])
+  @@map("study_material_chunks")
+}
+
 model Flashcard {
-  id        String  @id @default(cuid())
-  question  String
-  answer    String
-  subjectId String
-  subject   Subject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  id            String          @id @default(cuid())
+  question      String
+  answer        String
+  hint          String?
+  topicTitle    String?
+  status        FlashcardStatus @default(NEW)
+  isAiGenerated Boolean         @default(false)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @default(now()) @updatedAt
+  subjectId     String
+  subject       Subject         @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  materialId    String?
+  material      StudyMaterial?  @relation(fields: [materialId], references: [id], onDelete: SetNull)
 
   @@index([subjectId])
+  @@index([subjectId, status])
+  @@index([materialId])
   @@map("flashcards")
 }
 
+model Note {
+  id              String         @id @default(cuid())
+  title           String
+  topicTitle      String?
+  summary         String?
+  content         String
+  keyConcepts     Json?
+  definitions     Json?
+  examples        Json?
+  formulas        Json?
+  isAiGenerated   Boolean        @default(false)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subjectId       String
+  subject         Subject        @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  syllabusTopicId String?
+  syllabusTopic   SyllabusTopic? @relation(fields: [syllabusTopicId], references: [id], onDelete: SetNull)
+  materialId      String?
+  material        StudyMaterial? @relation(fields: [materialId], references: [id], onDelete: SetNull)
+
+  @@index([userId, updatedAt])
+  @@index([subjectId])
+  @@index([materialId])
+  @@map("notes")
+}
+
 model Reminder {
-  id           String   @id @default(cuid())
+  id           String       @id @default(cuid())
   title        String
+  description  String?
+  reminderType ReminderType @default(CUSTOM)
   reminderTime DateTime
-  completed    Boolean  @default(false)
+  completed    Boolean      @default(false)
+  notified     Boolean      @default(false)
+  createdAt    DateTime     @default(now())
   userId       String
-  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subjectId    String?
+  subject      Subject?     @relation(fields: [subjectId], references: [id], onDelete: SetNull)
 
   @@index([userId, reminderTime])
+  @@index([subjectId])
   @@map("reminders")
+}
+
+model AnswerEvaluation {
+  id                  String         @id @default(cuid())
+  topicTitle          String
+  questionText        String
+  referenceAnswer     String?
+  studentAnswer       String
+  maxMarks            Float          @default(10)
+  estimatedMarks      Float
+  percentage          Int
+  usedMarkingScheme   Boolean        @default(false)
+  criteriaScores      Json
+  keywordAnalysis     Json
+  strengths           Json
+  missingPoints       Json
+  suggestions         Json
+  overallFeedback     String
+  improvedSampleAnswer String
+  disclaimer          String
+  createdAt           DateTime       @default(now())
+  userId              String
+  user                User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subjectId           String?
+  subject             Subject?       @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  syllabusTopicId     String?
+  syllabusTopic       SyllabusTopic? @relation(fields: [syllabusTopicId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([subjectId])
+  @@map("answer_evaluations")
+}
+
+model TutorConversation {
+  id              String         @id @default(cuid())
+  title           String         @default("New Study Chat")
+  topicTitle      String?
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  userId          String
+  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subjectId       String?
+  subject         Subject?       @relation(fields: [subjectId], references: [id], onDelete: SetNull)
+  syllabusTopicId String?
+  syllabusTopic   SyllabusTopic? @relation(fields: [syllabusTopicId], references: [id], onDelete: SetNull)
+  materialId      String?
+  material        StudyMaterial? @relation(fields: [materialId], references: [id], onDelete: SetNull)
+
+  messages TutorMessage[]
+
+  @@index([userId, updatedAt])
+  @@index([subjectId])
+  @@map("tutor_conversations")
+}
+
+model TutorMessage {
+  id             String            @id @default(cuid())
+  conversationId String
+  conversation   TutorConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           TutorMessageRole
+  content        String
+  structured     Json?
+  createdAt      DateTime          @default(now())
+
+  @@index([conversationId, createdAt])
+  @@map("tutor_messages")
 }

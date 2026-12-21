@@ -9,9 +9,13 @@ import studySessionRoutes from './studySession.routes.js';
 import quizRoutes from './quiz.routes.js';
 import questionRoutes from './question.routes.js';
 import quizAttemptRoutes from './quizAttempt.routes.js';
+import evaluationRoutes from './evaluation.routes.js';
+import tutorRoutes from './tutor.routes.js';
 import studyMaterialRoutes from './studyMaterial.routes.js';
+import noteRoutes from './note.routes.js';
 import flashcardRoutes from './flashcard.routes.js';
 import reminderRoutes from './reminder.routes.js';
+import analyticsRoutes from './analytics.routes.js';
 
 const router = Router();
 
@@ -25,8 +29,12 @@ router.use('/study-sessions', studySessionRoutes);
 router.use('/quizzes', quizRoutes);
 router.use('/questions', questionRoutes);
 router.use('/quiz-attempts', quizAttemptRoutes);
+router.use('/evaluations', evaluationRoutes);
+router.use('/tutor', tutorRoutes);
 router.use('/study-materials', studyMaterialRoutes);
+router.use('/notes', noteRoutes);
 router.use('/flashcards', flashcardRoutes);
 router.use('/reminders', reminderRoutes);
+router.use('/analytics', analyticsRoutes);
 
 export default router;
