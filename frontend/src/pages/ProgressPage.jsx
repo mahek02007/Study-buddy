@@ -29,11 +29,13 @@ import { StatCard } from '../components/common/StatCard.jsx';
 import { ProgressBar } from '../components/common/ProgressBar.jsx';
 import { fetchAnalyticsOverview } from '../services/productivityService.js';
 import { extractApiError } from '../services/axiosClient.js';
+import { useTheme } from '../context/ThemeContext.jsx';
 import { cn } from '../utils/cn.js';
 
 const SUBJECT_PALETTE = ['#a089ff', '#ff9f7d', '#2f9e79', '#7c62e8', '#f07e57', '#58c49e'];
 
 export const ProgressPage = () => {
+  const { isDark } = useTheme();
   const [analytics, setAnalytics] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -151,7 +153,7 @@ export const ProgressPage = () => {
                 className={cn(
                   'rounded-lg px-3 py-1 text-xs font-bold cursor-pointer',
                   activityRange === 'daily'
-                    ? 'bg-white text-lavender-600 shadow-soft'
+                    ? 'bg-white dark:bg-[#292943] text-lavender-600 shadow-soft'
                     : 'text-ink-500',
                 )}
               >
@@ -163,7 +165,7 @@ export const ProgressPage = () => {
                 className={cn(
                   'rounded-lg px-3 py-1 text-xs font-bold cursor-pointer',
                   activityRange === 'weekly'
-                    ? 'bg-white text-lavender-600 shadow-soft'
+                    ? 'bg-white dark:bg-[#292943] text-lavender-600 shadow-soft'
                     : 'text-ink-500',
                 )}
               >
@@ -175,22 +177,28 @@ export const ProgressPage = () => {
           <div className="mt-5 h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={activityData} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="4 4" stroke="#ece7ff" vertical={false} />
+                <CartesianGrid strokeDasharray="4 4" stroke={isDark ? '#34334D' : '#e9e4ff'} vertical={false} />
                 <XAxis
                   dataKey="label"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#766f91', fontSize: 12, fontWeight: 600 }}
+                  tick={{ fill: isDark ? '#AAA7C2' : '#77758B', fontSize: 12, fontWeight: 600 }}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#766f91', fontSize: 12, fontWeight: 600 }}
+                  tick={{ fill: isDark ? '#AAA7C2' : '#77758B', fontSize: 12, fontWeight: 600 }}
                   tickFormatter={(v) => `${v}h`}
                 />
                 <Tooltip
-                  cursor={{ fill: '#f6f4ff' }}
-                  contentStyle={{ borderRadius: '16px', border: '1px solid #dbd1ff', fontSize: '12px' }}
+                  cursor={{ fill: isDark ? 'rgba(169, 155, 255, 0.12)' : '#f3f1ff' }}
+                  contentStyle={{
+                    backgroundColor: isDark ? '#292943' : '#FFFFFF',
+                    color: isDark ? '#F4F2FF' : '#25243A',
+                    borderRadius: '16px',
+                    border: `1px solid ${isDark ? '#34334D' : '#d8d0ff'}`,
+                    fontSize: '12px',
+                  }}
                 />
                 <Bar
                   dataKey="hours"
@@ -219,22 +227,28 @@ export const ProgressPage = () => {
                   data={analytics.subjectStudyTime}
                   margin={{ top: 8, right: 8, left: -20, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="4 4" stroke="#ffe9de" vertical={false} />
+                  <CartesianGrid strokeDasharray="4 4" stroke={isDark ? '#34334D' : '#ffead6'} vertical={false} />
                   <XAxis
                     dataKey="name"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: '#766f91', fontSize: 11, fontWeight: 600 }}
+                    tick={{ fill: isDark ? '#AAA7C2' : '#77758B', fontSize: 11, fontWeight: 600 }}
                   />
                   <YAxis
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: '#766f91', fontSize: 12, fontWeight: 600 }}
+                    tick={{ fill: isDark ? '#AAA7C2' : '#77758B', fontSize: 12, fontWeight: 600 }}
                     tickFormatter={(v) => `${v}h`}
                   />
                   <Tooltip
-                    cursor={{ fill: '#fff6f1' }}
-                    contentStyle={{ borderRadius: '16px', border: '1px solid #ffd4bf', fontSize: '12px' }}
+                    cursor={{ fill: isDark ? 'rgba(255, 190, 131, 0.12)' : '#fff6ed' }}
+                    contentStyle={{
+                      backgroundColor: isDark ? '#292943' : '#FFFFFF',
+                      color: isDark ? '#F4F2FF' : '#25243A',
+                      borderRadius: '16px',
+                      border: `1px solid ${isDark ? '#34334D' : '#ffd4ad'}`,
+                      fontSize: '12px',
+                    }}
                   />
                   <Bar dataKey="hours" name="Hours" radius={[12, 12, 4, 4]} maxBarSize={44}>
                     {analytics.subjectStudyTime.map((entry, idx) => (
@@ -270,30 +284,41 @@ export const ProgressPage = () => {
                   data={analytics.quizHistory}
                   margin={{ top: 8, right: 12, left: -18, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="4 4" stroke="#dcf5ec" vertical={false} />
+                  <CartesianGrid strokeDasharray="4 4" stroke={isDark ? '#34334D' : '#d9f6ee'} vertical={false} />
                   <XAxis
                     dataKey="dateLabel"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: '#766f91', fontSize: 12, fontWeight: 600 }}
+                    tick={{ fill: isDark ? '#AAA7C2' : '#77758B', fontSize: 12, fontWeight: 600 }}
                   />
                   <YAxis
                     domain={[0, 100]}
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: '#766f91', fontSize: 12, fontWeight: 600 }}
+                    tick={{ fill: isDark ? '#AAA7C2' : '#77758B', fontSize: 12, fontWeight: 600 }}
                     tickFormatter={(v) => `${v}%`}
                   />
                   <Tooltip
-                    contentStyle={{ borderRadius: '16px', border: '1px solid #b9ebd9', fontSize: '12px' }}
+                    contentStyle={{
+                      backgroundColor: isDark ? '#292943' : '#FFFFFF',
+                      color: isDark ? '#F4F2FF' : '#25243A',
+                      borderRadius: '16px',
+                      border: `1px solid ${isDark ? '#34334D' : '#b2ecdc'}`,
+                      fontSize: '12px',
+                    }}
                   />
                   <Line
                     type="monotone"
                     dataKey="percentage"
                     name="Score (%)"
-                    stroke="#2f9e79"
+                    stroke={isDark ? '#83E2CA' : '#2f9e79'}
                     strokeWidth={3.5}
-                    dot={{ r: 5, fill: '#2f9e79', stroke: '#ffffff', strokeWidth: 2 }}
+                    dot={{
+                      r: 5,
+                      fill: isDark ? '#83E2CA' : '#2f9e79',
+                      stroke: isDark ? '#202038' : '#ffffff',
+                      strokeWidth: 2,
+                    }}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -330,33 +355,40 @@ export const ProgressPage = () => {
                   data={analytics.plannedVsCompletedDaily}
                   margin={{ top: 8, right: 8, left: -20, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="4 4" stroke="#ece7ff" vertical={false} />
+                  <CartesianGrid strokeDasharray="4 4" stroke={isDark ? '#34334D' : '#e9e4ff'} vertical={false} />
                   <XAxis
                     dataKey="label"
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: '#766f91', fontSize: 12, fontWeight: 600 }}
+                    tick={{ fill: isDark ? '#AAA7C2' : '#77758B', fontSize: 12, fontWeight: 600 }}
                   />
                   <YAxis
                     axisLine={false}
                     tickLine={false}
-                    tick={{ fill: '#766f91', fontSize: 12, fontWeight: 600 }}
+                    tick={{ fill: isDark ? '#AAA7C2' : '#77758B', fontSize: 12, fontWeight: 600 }}
                     tickFormatter={(v) => `${v}h`}
                   />
                   <Tooltip
-                    contentStyle={{ borderRadius: '16px', border: '1px solid #dbd1ff', fontSize: '12px' }}
+                    cursor={{ fill: isDark ? 'rgba(169, 155, 255, 0.12)' : '#f3f1ff' }}
+                    contentStyle={{
+                      backgroundColor: isDark ? '#292943' : '#FFFFFF',
+                      color: isDark ? '#F4F2FF' : '#25243A',
+                      borderRadius: '16px',
+                      border: `1px solid ${isDark ? '#34334D' : '#d8d0ff'}`,
+                      fontSize: '12px',
+                    }}
                   />
                   <Bar
                     dataKey="plannedHours"
                     name="Planned (h)"
-                    fill="#dbd1ff"
+                    fill={isDark ? '#54527A' : '#d8d0ff'}
                     radius={[8, 8, 0, 0]}
                     maxBarSize={28}
                   />
                   <Bar
                     dataKey="completedHours"
                     name="Completed (h)"
-                    fill="#2f9e79"
+                    fill={isDark ? '#83E2CA' : '#2f9e79'}
                     radius={[8, 8, 0, 0]}
                     maxBarSize={28}
                   />
@@ -381,7 +413,7 @@ export const ProgressPage = () => {
           </div>
 
           {(analytics?.strongTopics || []).length === 0 ? (
-            <p className="rounded-2xl bg-white/80 p-4 text-xs font-semibold text-ink-500">
+            <p className="rounded-2xl bg-white/80 dark:bg-[#292943] p-4 text-xs font-semibold text-ink-500">
               No strong topics recorded yet — complete quizzes or mark flashcards known!
             </p>
           ) : (
@@ -389,7 +421,7 @@ export const ProgressPage = () => {
               {analytics.strongTopics.map((item, idx) => (
                 <li
                   key={`${item.topic}-${idx}`}
-                  className="flex items-center justify-between gap-2 rounded-2xl bg-white/90 px-4 py-3"
+                  className="flex items-center justify-between gap-2 rounded-2xl bg-white/90 dark:bg-[#292943] px-4 py-3"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-ink-900">{item.topic}</p>
@@ -418,7 +450,7 @@ export const ProgressPage = () => {
           </div>
 
           {(analytics?.weakTopics || []).length === 0 ? (
-            <p className="rounded-2xl bg-white/80 p-4 text-xs font-semibold text-ink-500">
+            <p className="rounded-2xl bg-white/80 dark:bg-[#292943] p-4 text-xs font-semibold text-ink-500">
               No weak topics flagged right now — great consistency!
             </p>
           ) : (
@@ -426,7 +458,7 @@ export const ProgressPage = () => {
               {analytics.weakTopics.map((item, idx) => (
                 <li
                   key={`${item.topic}-${idx}`}
-                  className="flex items-center justify-between gap-2 rounded-2xl bg-white/90 px-4 py-3"
+                  className="flex items-center justify-between gap-2 rounded-2xl bg-white/90 dark:bg-[#292943] px-4 py-3"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-bold text-ink-900">{item.topic}</p>

@@ -1,16 +1,28 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, Sparkles } from 'lucide-react';
+import { BookOpen, Sparkles, Sun, Moon } from 'lucide-react';
 import { StudyMascot } from '../illustrations/StudyMascot.jsx';
 import { Badge } from '../common/Badge.jsx';
+import { useTheme } from '../../context/ThemeContext.jsx';
 
 export const AuthLayout = ({ title, subtitle, children, footer }) => {
+  const { isDark, toggleTheme } = useTheme();
+
   return (
-    <div className="flex min-h-screen items-center justify-center px-4 py-10 sm:px-6 lg:px-8">
-      <div className="grid w-full max-w-5xl overflow-hidden rounded-[2.25rem] border border-white bg-white/85 shadow-float backdrop-blur-md lg:grid-cols-12">
+    <div className="relative flex min-h-screen items-center justify-center px-4 py-10 sm:px-6 lg:px-8">
+      <button
+        type="button"
+        onClick={toggleTheme}
+        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        className="fixed right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-2xl border border-lavender-100 bg-white dark:bg-[#202038] text-ink-700 shadow-soft transition-colors hover:bg-lavender-50 cursor-pointer"
+      >
+        {isDark ? <Sun className="h-4.5 w-4.5 text-peach-400" /> : <Moon className="h-4.5 w-4.5 text-lavender-600" />}
+      </button>
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-[2.25rem] border border-white dark:border-[#34334D] bg-white/85 dark:bg-[#202038]/95 shadow-float backdrop-blur-md lg:grid-cols-12">
         {/* Left playful pastel welcome panel */}
         <div className="hidden flex-col justify-between bg-gradient-to-br from-lavender-100 via-cream-50 to-mint-100 p-8 lg:col-span-5 lg:flex">
           <Link to="/login" className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-lavender-600 shadow-soft">
+            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white dark:bg-[#292943] text-lavender-600 shadow-soft">
               <BookOpen className="h-5 w-5" />
             </div>
             <div>

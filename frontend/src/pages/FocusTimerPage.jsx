@@ -91,7 +91,7 @@ export const FocusTimerPage = () => {
   const dashOffset = circumference - (progressPct / 100) * circumference;
 
   const isFocus = mode === 'FOCUS';
-  const strokeColor = isFocus ? '#7c62e8' : '#2f9e79';
+  const strokeColor = isFocus ? 'var(--color-lavender-500)' : 'var(--color-mint-500)';
 
   return (
     <div className="space-y-6">
@@ -132,13 +132,13 @@ export const FocusTimerPage = () => {
           className="p-6 sm:p-8 text-center lg:col-span-7"
         >
           {/* Mode Tabs */}
-          <div className="inline-flex gap-1.5 rounded-2xl bg-white/85 p-1.5 shadow-soft">
+          <div className="inline-flex gap-1.5 rounded-2xl bg-white/85 dark:bg-[#292943] p-1.5 shadow-soft">
             <button
               type="button"
               onClick={() => switchMode('FOCUS')}
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer',
-                isFocus ? 'bg-lavender-500 text-white shadow-soft' : 'text-ink-700 hover:bg-lavender-50',
+                isFocus ? 'bg-lavender-500 text-white dark:text-[#12121F] shadow-soft' : 'text-ink-700 hover:bg-lavender-50',
               )}
             >
               <Brain className="h-3.5 w-3.5" />
@@ -149,7 +149,7 @@ export const FocusTimerPage = () => {
               onClick={() => switchMode('BREAK')}
               className={cn(
                 'inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer',
-                !isFocus ? 'bg-mint-500 text-white shadow-soft' : 'text-ink-700 hover:bg-mint-50',
+                !isFocus ? 'bg-mint-500 text-white dark:text-[#12121F] shadow-soft' : 'text-ink-700 hover:bg-mint-50',
               )}
             >
               <Coffee className="h-3.5 w-3.5" />
@@ -160,7 +160,14 @@ export const FocusTimerPage = () => {
           {/* Circular Countdown */}
           <div className="relative mx-auto mt-7 flex h-60 w-60 items-center justify-center">
             <svg className="h-60 w-60 -rotate-90" viewBox="0 0 240 240" aria-hidden="true">
-              <circle cx="120" cy="120" r={radius} fill="#ffffff" stroke="#ece7ff" strokeWidth="12" />
+              <circle
+                cx="120"
+                cy="120"
+                r={radius}
+                fill="var(--surface-card)"
+                stroke="var(--surface-border)"
+                strokeWidth="12"
+              />
               <circle
                 cx="120"
                 cy="120"

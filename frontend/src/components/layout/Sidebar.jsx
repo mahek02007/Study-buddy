@@ -45,7 +45,7 @@ export const Sidebar = ({ mobileOpen, onClose }) => {
   }, []);
 
   const navContent = (
-    <div className="flex h-full flex-col bg-white/95 backdrop-blur-md border-r border-lavender-100">
+    <div className="flex h-full flex-col bg-white/95 dark:bg-[#19192B] backdrop-blur-md border-r border-lavender-100 transition-colors duration-200">
       <div className="flex h-18 items-center justify-between px-5 border-b border-lavender-100/70">
         <NavLink to="/" onClick={onClose} className="flex items-center gap-3 group">
           <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-lavender-100 text-lavender-600 shadow-soft transition-transform duration-200 group-hover:scale-105">
@@ -92,7 +92,7 @@ export const Sidebar = ({ mobileOpen, onClose }) => {
       <div className="p-4 pt-2">
         <div className="rounded-2xl border border-peach-200/80 bg-peach-50 p-4">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-peach-500 shadow-soft">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white dark:bg-[#202038] text-peach-500 shadow-soft">
               <Flame className="h-5 w-5 fill-peach-400 text-peach-500" />
             </div>
             <div>
@@ -102,7 +102,7 @@ export const Sidebar = ({ mobileOpen, onClose }) => {
               <p className="text-[11px] font-semibold text-ink-500">Live study streak</p>
             </div>
           </div>
-          <NavLink to="/focus" onClick={onClose} className="mt-3 block w-full rounded-xl bg-white px-3 py-2 text-center text-xs font-bold text-peach-500 shadow-soft transition-colors hover:bg-peach-100">
+          <NavLink to="/focus" onClick={onClose} className="mt-3 block w-full rounded-xl bg-white dark:bg-[#292943] px-3 py-2 text-center text-xs font-bold text-peach-500 shadow-soft transition-colors hover:bg-peach-100">
             Start Focus Session
           </NavLink>
         </div>

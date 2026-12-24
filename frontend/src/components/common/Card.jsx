@@ -1,7 +1,7 @@
 import { cn } from '../../utils/cn.js';
 
 const TONE_STYLES = {
-  white: 'bg-white/95 border-lavender-100',
+  white: 'bg-white/95 dark:bg-[#202038] border-lavender-100',
   lavender: 'bg-lavender-50 border-lavender-200/80',
   peach: 'bg-peach-50 border-peach-200/80',
   mint: 'bg-mint-50 border-mint-200/80',

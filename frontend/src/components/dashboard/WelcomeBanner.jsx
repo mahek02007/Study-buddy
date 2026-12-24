@@ -21,7 +21,7 @@ export const WelcomeBanner = ({ todayHours = 0 }) => {
   const dashOffset = circumference - (goalPct / 100) * circumference;
 
   return (
-    <Card tone="lavender" className="relative overflow-hidden border-lavender-200/80 bg-gradient-to-br from-lavender-100/90 via-white to-peach-50/90 p-6 sm:p-7">
+    <Card tone="lavender" className="relative overflow-hidden border-lavender-200/80 bg-gradient-to-br from-lavender-100/90 via-white dark:via-[#202038] to-peach-50/90 p-6 sm:p-7">
       <div className="grid items-center gap-6 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <div className="flex flex-wrap items-center gap-2">
@@ -34,7 +34,7 @@ export const WelcomeBanner = ({ todayHours = 0 }) => {
           <h1 className="mt-4 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-ink-900">
             Hey, ready to learn today?
           </h1>
-          <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-white bg-white/80 p-3.5 shadow-soft backdrop-blur-sm max-w-xl">
+          <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-white dark:border-[#34334D] bg-white/80 dark:bg-[#292943] p-3.5 shadow-soft backdrop-blur-sm max-w-xl">
             <Quote className="mt-0.5 h-4 w-4 shrink-0 text-lavender-500" />
             <p className="text-xs sm:text-sm font-semibold leading-relaxed text-ink-700">
               {MOTIVATIONAL_QUOTE}
@@ -43,13 +43,13 @@ export const WelcomeBanner = ({ todayHours = 0 }) => {
           <div className="mt-5 flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-3 rounded-2xl border border-mint-200 bg-mint-50/90 px-4 py-2.5">
               <svg className="h-14 w-14 -rotate-90" viewBox="0 0 92 92" aria-hidden="true">
-                <circle cx="46" cy="46" r={radius} fill="none" stroke="#DCF5EC" strokeWidth="9" />
+                <circle cx="46" cy="46" r={radius} fill="none" stroke="var(--color-mint-100)" strokeWidth="9" />
                 <circle
                   cx="46"
                   cy="46"
                   r={radius}
                   fill="none"
-                  stroke="#2F9E79"
+                  stroke="var(--color-mint-500)"
                   strokeWidth="9"
                   strokeLinecap="round"
                   strokeDasharray={circumference}

@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { FocusTimerProvider } from './context/FocusTimerContext.jsx';
 import { ReminderProvider } from './context/ReminderContext.jsx';
@@ -23,8 +24,9 @@ import { SettingsPage } from './pages/SettingsPage.jsx';
 
 export function App() {
   return (
-    <AuthProvider>
-      <FocusTimerProvider>
+    <ThemeProvider>
+      <AuthProvider>
+        <FocusTimerProvider>
         <ReminderProvider>
           <BrowserRouter>
             <Routes>
@@ -83,6 +85,7 @@ export function App() {
         </ReminderProvider>
       </FocusTimerProvider>
     </AuthProvider>
+    </ThemeProvider>
   );
 }
 

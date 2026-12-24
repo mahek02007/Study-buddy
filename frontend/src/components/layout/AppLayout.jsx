@@ -35,7 +35,7 @@ export const AppLayout = () => {
                 <button
                   type="button"
                   onClick={dismissAlert}
-                  className="rounded-lg p-1 text-ink-500 hover:bg-white cursor-pointer"
+                  className="rounded-lg p-1 text-ink-500 hover:bg-white dark:hover:bg-[#292943] cursor-pointer"
                   aria-label="Dismiss reminder alert"
                 >
                   <X className="h-4 w-4" />

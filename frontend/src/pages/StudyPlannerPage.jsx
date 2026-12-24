@@ -40,6 +40,7 @@ import {
   updateStudyPlan,
 } from '../services/plannerService.js';
 import { extractApiError } from '../services/axiosClient.js';
+import { useTheme } from '../context/ThemeContext.jsx';
 import { cn } from '../utils/cn.js';
 
 const toDateStr = (date) => date.toISOString().slice(0, 10);
@@ -85,6 +86,7 @@ const getLocalNowTime = () => {
 };
 
 export const StudyPlannerPage = () => {
+  const { isDark } = useTheme();
   const todayStr = getLocalTodayStr();
   const [weekStart, setWeekStart] = useState(() => getMondayUtc(todayStr));
   const [selectedDate, setSelectedDate] = useState(todayStr);
@@ -336,23 +338,40 @@ export const StudyPlannerPage = () => {
           <div className="mt-2 h-24 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} margin={{ top: 4, right: 4, left: -28, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#ece7ff" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke={isDark ? '#34334D' : '#e9e4ff'} vertical={false} />
                 <XAxis
                   dataKey="day"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#766f91', fontSize: 10, fontWeight: 700 }}
+                  tick={{ fill: isDark ? '#AAA7C2' : '#77758B', fontSize: 10, fontWeight: 700 }}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#766f91', fontSize: 10, fontWeight: 700 }}
+                  tick={{ fill: isDark ? '#AAA7C2' : '#77758B', fontSize: 10, fontWeight: 700 }}
                 />
                 <Tooltip
-                  contentStyle={{ borderRadius: '12px', fontSize: '11px', border: '1px solid #dbd1ff' }}
+                  cursor={{ fill: isDark ? 'rgba(169, 155, 255, 0.12)' : '#f3f1ff' }}
+                  contentStyle={{
+                    backgroundColor: isDark ? '#292943' : '#FFFFFF',
+                    color: isDark ? '#F4F2FF' : '#25243A',
+                    borderRadius: '12px',
+                    fontSize: '11px',
+                    border: `1px solid ${isDark ? '#34334D' : '#d8d0ff'}`,
+                  }}
                 />
-                <Bar dataKey="plannedHours" name="Planned (h)" fill="#dbd1ff" radius={[6, 6, 0, 0]} />
-                <Bar dataKey="completedHours" name="Completed (h)" fill="#2f9e79" radius={[6, 6, 0, 0]} />
+                <Bar
+                  dataKey="plannedHours"
+                  name="Planned (h)"
+                  fill={isDark ? '#54527A' : '#d8d0ff'}
+                  radius={[6, 6, 0, 0]}
+                />
+                <Bar
+                  dataKey="completedHours"
+                  name="Completed (h)"
+                  fill={isDark ? '#83E2CA' : '#2f9e79'}
+                  radius={[6, 6, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>

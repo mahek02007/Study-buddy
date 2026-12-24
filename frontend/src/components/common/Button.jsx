@@ -2,9 +2,9 @@ import { cn } from '../../utils/cn.js';
 
 const VARIANT_STYLES = {
   primary:
-    'bg-lavender-500 text-white shadow-soft hover:bg-lavender-600 focus-visible:ring-lavender-400',
+    'bg-lavender-500 text-white dark:text-[#12121F] shadow-soft hover:bg-lavender-600 focus-visible:ring-lavender-400',
   secondary:
-    'bg-white text-ink-900 border border-lavender-200 hover:bg-lavender-50 focus-visible:ring-lavender-200',
+    'bg-white dark:bg-[#292943] text-ink-900 border border-lavender-200 hover:bg-lavender-50 focus-visible:ring-lavender-200',
   mint: 'bg-mint-100 text-mint-600 hover:bg-mint-200 focus-visible:ring-mint-200',
   peach: 'bg-peach-100 text-peach-500 hover:bg-peach-200 focus-visible:ring-peach-200',
   ghost: 'text-ink-700 hover:bg-lavender-50 hover:text-ink-900 focus-visible:ring-lavender-200',

@@ -15,6 +15,7 @@ import { Card } from '../common/Card.jsx';
 import { Badge } from '../common/Badge.jsx';
 import { Button } from '../common/Button.jsx';
 import { fetchQuizAttempts } from '../../services/quizService.js';
+import { useTheme } from '../../context/ThemeContext.jsx';
 
 const BAR_PALETTE = ['#a089ff', '#ff9f7d', '#58c49e', '#7c62e8', '#a089ff', '#2f9e79'];
 
@@ -22,7 +23,7 @@ const CustomTooltip = ({ active, payload }) => {
   if (!active || !payload?.length) return null;
   const item = payload[0].payload;
   return (
-    <div className="rounded-2xl border border-lavender-200 bg-white px-3.5 py-2.5 shadow-card">
+    <div className="rounded-2xl border border-lavender-200 bg-white dark:bg-[#292943] px-3.5 py-2.5 shadow-card">
       <p className="font-display text-xs font-bold text-ink-900">{item.fullName}</p>
       <p className="mt-0.5 text-xs font-semibold text-ink-500">
         {item.date} · Score: <span className="text-lavender-600 font-bold">{item.score}%</span>
@@ -32,6 +33,7 @@ const CustomTooltip = ({ active, payload }) => {
 };
 
 export const QuizPerformanceCard = () => {
+  const { isDark } = useTheme();
   const [attempts, setAttempts] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -119,21 +121,24 @@ export const QuizPerformanceCard = () => {
         <div className="mt-6 h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartItems} margin={{ top: 8, right: 12, left: -18, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="4 4" stroke="#ece7ff" vertical={false} />
+              <CartesianGrid strokeDasharray="4 4" stroke={isDark ? '#34334D' : '#e9e4ff'} vertical={false} />
               <XAxis
                 dataKey="label"
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: '#766f91', fontSize: 12, fontWeight: 600 }}
+                tick={{ fill: isDark ? '#AAA7C2' : '#77758B', fontSize: 12, fontWeight: 600 }}
               />
               <YAxis
                 domain={[0, 100]}
                 axisLine={false}
                 tickLine={false}
-                tick={{ fill: '#766f91', fontSize: 12, fontWeight: 600 }}
+                tick={{ fill: isDark ? '#AAA7C2' : '#77758B', fontSize: 12, fontWeight: 600 }}
                 tickFormatter={(v) => `${v}%`}
               />
-              <Tooltip content={<CustomTooltip />} cursor={{ fill: '#f6f4ff', radius: 12 }} />
+              <Tooltip
+                content={<CustomTooltip />}
+                cursor={{ fill: isDark ? 'rgba(169, 155, 255, 0.12)' : '#f3f1ff', radius: 12 }}
+              />
               <Bar dataKey="score" radius={[12, 12, 6, 6]} maxBarSize={44}>
                 {chartItems.map((entry, idx) => (
                   <Cell key={entry.id} fill={BAR_PALETTE[idx % BAR_PALETTE.length]} />

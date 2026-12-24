@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Bell, Menu, ChevronDown, Settings, Sparkles, LogOut, Timer } from 'lucide-react';
+import { Bell, Menu, ChevronDown, Settings, Sparkles, LogOut, Timer, Sun, Moon } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useFocusTimer } from '../../context/FocusTimerContext.jsx';
 import { useReminders } from '../../context/ReminderContext.jsx';
+import { useTheme } from '../../context/ThemeContext.jsx';
 import { cn } from '../../utils/cn.js';
 
 const getTimeGreeting = () => {
@@ -33,6 +34,7 @@ export const TopBar = ({ onOpenSidebar }) => {
   const { user, logout } = useAuth();
   const { running, secondsLeft, mode } = useFocusTimer();
   const { upcomingReminders } = useReminders();
+  const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const [notifOpen, setNotifOpen] = useState(false);
@@ -76,13 +78,13 @@ export const TopBar = ({ onOpenSidebar }) => {
   }).format(new Date());
 
   return (
-    <header className="sticky top-0 z-30 h-18 border-b border-lavender-100/80 bg-white/80 backdrop-blur-md">
+    <header className="sticky top-0 z-30 h-18 border-b border-lavender-100/80 bg-white/80 dark:bg-[#19192B]/90 backdrop-blur-md transition-colors duration-200">
       <div className="flex h-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
             onClick={onOpenSidebar}
-            className="inline-flex lg:hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-lavender-100 bg-white text-ink-700 hover:bg-lavender-50"
+            className="inline-flex lg:hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-lavender-100 bg-white dark:bg-[#202038] text-ink-700 hover:bg-lavender-50"
             aria-label="Open navigation menu"
           >
             <Menu className="h-5 w-5" />
@@ -122,6 +124,21 @@ export const TopBar = ({ onOpenSidebar }) => {
             Ask AI Tutor
           </Link>
 
+          {/* Theme toggle button */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="flex h-10 w-10 items-center justify-center rounded-2xl border border-lavender-100 bg-white dark:bg-[#202038] text-ink-700 transition-colors hover:bg-lavender-50 cursor-pointer"
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {isDark ? (
+              <Sun className="h-4.5 w-4.5 text-peach-400" />
+            ) : (
+              <Moon className="h-4.5 w-4.5 text-lavender-600" />
+            )}
+          </button>
+
           {/* Upcoming Reminders dropdown */}
           <div className="relative" ref={notifRef}>
             <button
@@ -130,7 +147,7 @@ export const TopBar = ({ onOpenSidebar }) => {
                 setNotifOpen((prev) => !prev);
                 setProfileOpen(false);
               }}
-              className="relative flex h-10 w-10 items-center justify-center rounded-2xl border border-lavender-100 bg-white text-ink-700 transition-colors hover:bg-lavender-50 cursor-pointer"
+              className="relative flex h-10 w-10 items-center justify-center rounded-2xl border border-lavender-100 bg-white dark:bg-[#202038] text-ink-700 transition-colors hover:bg-lavender-50 cursor-pointer"
               aria-label="Upcoming reminders"
               aria-expanded={notifOpen}
             >
@@ -143,7 +160,7 @@ export const TopBar = ({ onOpenSidebar }) => {
             </button>
 
             {notifOpen && (
-              <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-3xl border border-lavender-100 bg-white p-4 shadow-float">
+              <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-3xl border border-lavender-100 bg-white dark:bg-[#202038] p-4 shadow-float">
                 <div className="flex items-center justify-between gap-2 pb-3 border-b border-lavender-100">
                   <div>
                     <p className="font-display text-sm font-bold text-ink-900">Upcoming Reminders</p>
@@ -201,7 +218,7 @@ export const TopBar = ({ onOpenSidebar }) => {
                 setProfileOpen((prev) => !prev);
                 setNotifOpen(false);
               }}
-              className="flex items-center gap-2.5 rounded-2xl border border-lavender-100 bg-white py-1.5 pl-1.5 pr-3 transition-colors hover:bg-lavender-50 cursor-pointer"
+              className="flex items-center gap-2.5 rounded-2xl border border-lavender-100 bg-white dark:bg-[#202038] py-1.5 pl-1.5 pr-3 transition-colors hover:bg-lavender-50 cursor-pointer"
               aria-expanded={profileOpen}
             >
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-mint-100 font-display text-xs font-extrabold text-mint-600">
@@ -215,7 +232,7 @@ export const TopBar = ({ onOpenSidebar }) => {
             </button>
 
             {profileOpen && (
-              <div className="absolute right-0 mt-2 w-64 rounded-3xl border border-lavender-100 bg-white p-3 shadow-float">
+              <div className="absolute right-0 mt-2 w-64 rounded-3xl border border-lavender-100 bg-white dark:bg-[#202038] p-3 shadow-float">
                 <div className="rounded-2xl bg-lavender-50 px-3.5 py-3">
                   <p className="font-display text-sm font-bold text-ink-900 truncate">
                     {user?.name}
