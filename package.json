@@ -2,7 +2,7 @@
   "name": "study-buddy",
   "version": "0.1.0",
   "private": true,
-  "description": "Study Buddy — AI-powered personal learning companion",
+  "description": "LearnSphere — Learn smarter. Grow further. Your Personal AI Learning Companion",
   "scripts": {
     "install:all": "npm --prefix backend install && npm --prefix frontend install",
     "dev:backend": "npm --prefix backend run dev",

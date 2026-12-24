@@ -471,7 +471,7 @@ export const AiTutorPage = () => {
               </div>
               <div>
                 <p className="font-display text-sm font-extrabold text-ink-900">
-                  Study Buddy Tutor
+                  LearnSphere AI Tutor
                 </p>
                 <p className="text-xs font-semibold text-ink-500">
                   {selectedSubject ? `Subject: ${selectedSubject.name}` : 'General study mode'}

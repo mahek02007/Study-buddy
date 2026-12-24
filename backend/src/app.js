@@ -30,7 +30,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (_req, res) => {
   res.json({
-    name: 'Study Buddy API',
+    name: 'LearnSphere API',
     status: 'running',
     health: '/api/health',
   });

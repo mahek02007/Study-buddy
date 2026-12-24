@@ -94,7 +94,7 @@ export const SettingsPage = () => {
       <PageHeader
         eyebrow="Account & Preferences"
         title="Profile & Settings"
-        description="View your authenticated Study Buddy account, test backend AI connectivity, and inspect live API status."
+        description="View your authenticated LearnSphere account, test backend AI connectivity, and inspect live API status."
         showSampleBadge={false}
       />
 

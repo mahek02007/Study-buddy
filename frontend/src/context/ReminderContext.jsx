@@ -67,7 +67,7 @@ export const ReminderProvider = ({ children }) => {
           Notification.permission === 'granted'
         ) {
           try {
-            new Notification(`Study Buddy Reminder: ${rem.title}`, {
+            new Notification(`LearnSphere Reminder: ${rem.title}`, {
               body:
                 rem.description ||
                 `${rem.reminderType} reminder${rem.subject?.name ? ` · ${rem.subject.name}` : ''}`,

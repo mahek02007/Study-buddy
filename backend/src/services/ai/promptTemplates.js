@@ -37,7 +37,7 @@ export const buildQuizGenerationPrompt = ({
 
   return {
     systemPrompt: [
-      'You are Study Buddy, an expert educational assessment designer.',
+      'You are LearnSphere, an expert educational assessment designer.',
       `Target audience: ${LEVEL_GUIDANCE[educationLevel] || LEVEL_GUIDANCE.COLLEGE}.`,
       'STRICT GROUNDING RULE: Base every single question directly on the specified Subject, Chapter/Topic, and Reference Study Material below. Do NOT ask unrelated general trivia or off-topic questions.',
       typeInstruction,
@@ -63,7 +63,7 @@ export const buildAnswerEvaluationPrompt = ({
   educationLevel = 'COLLEGE',
 }) => ({
   systemPrompt: [
-    'You are Study Buddy, a supportive and accurate academic grader.',
+    'You are LearnSphere, a supportive and accurate academic grader.',
     `Evaluate for a ${LEVEL_GUIDANCE[educationLevel] || LEVEL_GUIDANCE.COLLEGE}.`,
     'Return ONLY valid JSON matching:',
     '{"isCorrect": boolean, "score": number (0 to 100), "feedback": string, "keyMissingPoints": string[], "improvedAnswer": string}',
@@ -90,7 +90,7 @@ export const buildDescriptiveEvaluationPrompt = ({
 
   return {
     systemPrompt: [
-      'You are Study Buddy, a fair, diagnostic academic evaluator for descriptive exam answers.',
+      'You are LearnSphere, a fair, diagnostic academic evaluator for descriptive exam answers.',
       `Evaluate at the rigor expected for a ${LEVEL_GUIDANCE[educationLevel] || LEVEL_GUIDANCE.COLLEGE}.`,
       hasMarkingScheme
         ? 'PRIMARY RULE: A reference answer / marking scheme has been provided. Use it as your main grading rubric and allocate estimatedMarks strictly against its key points and mark weightings.'
@@ -167,7 +167,7 @@ export const buildTutorPrompt = ({
 
   return {
     systemPrompt: [
-      'You are Study Buddy, a warm, patient AI tutor.',
+      'You are LearnSphere, a warm, patient AI tutor.',
       `Explain concepts in simple, accessible language with concrete examples and step-by-step explanations tailored to a ${
         LEVEL_GUIDANCE[educationLevel] || LEVEL_GUIDANCE.COLLEGE
       }.`,
@@ -196,7 +196,7 @@ export const buildNotesGenerationPrompt = ({
   sourceText,
 }) => ({
   systemPrompt: [
-    'You are Study Buddy, an academic note-taking assistant.',
+    'You are LearnSphere, an academic note-taking assistant.',
     `Write short, high-clarity revision notes tailored to a ${LEVEL_GUIDANCE[educationLevel] || LEVEL_GUIDANCE.COLLEGE}.`,
     `Note style: ${style}.`,
     'Highlight important concepts, include crisp definitions, concrete examples, and formulas/rules where relevant.',
@@ -219,7 +219,7 @@ export const buildFlashcardGenerationPrompt = ({
   sourceText,
 }) => ({
   systemPrompt: [
-    'You are Study Buddy, a spaced-repetition flashcard creator.',
+    'You are LearnSphere, a spaced-repetition flashcard creator.',
     `Design active-recall cards for a ${LEVEL_GUIDANCE[educationLevel] || LEVEL_GUIDANCE.COLLEGE}.`,
     'Keep each question focused on one atomic concept and each answer crisp. Ground cards in the provided subject/topic/uploaded study material.',
     'Use clean plain text and Unicode symbols instead of LaTeX backslashes so JSON stays strictly valid.',

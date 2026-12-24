@@ -1,6 +1,7 @@
-# Study Buddy
+# LearnSphere
 
-**Your Personal AI Learning Companion**
+**Learn smarter. Grow further.**  
+*Your Personal AI Learning Companion*
 
 [![React](https://img.shields.io/badge/React-19.0-61DAFB?logo=react&logoColor=white)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-6.3-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
@@ -11,7 +12,7 @@
 [![Prisma](https://img.shields.io/badge/Prisma-6.6-2D3748?logo=prisma&logoColor=white)](https://www.prisma.io/)
 [![Gemini AI](https://img.shields.io/badge/Gemini-LLM_%26_Embeddings-8E75B2?logo=googlegemini&logoColor=white)](https://ai.google.dev/)
 
-Study Buddy is a full-stack AI-powered personal learning companion built for school students, college learners, and competitive-exam aspirants. It brings together syllabus tracking, smart timetable scheduling, **Hybrid RAG (BM25 + pgvector semantic search + Reciprocal Rank Fusion)** tutoring over uploaded PDFs, AI quiz generation, descriptive answer evaluation, structured notes, active-recall flashcards, focus timers, reminders, and live progress analytics in a responsive Light and Dark mode interface.
+LearnSphere is a full-stack AI-powered personal learning companion built for school students, college learners, and competitive-exam aspirants. It brings together syllabus tracking, smart timetable scheduling, **Hybrid RAG (BM25 + pgvector semantic search + Reciprocal Rank Fusion)** tutoring over uploaded PDFs, AI quiz generation, descriptive answer evaluation, structured notes, active-recall flashcards, focus timers, reminders, and live progress analytics in a responsive Light and Dark mode interface.
 
 ---
 
@@ -36,11 +37,11 @@ Study Buddy is a full-stack AI-powered personal learning companion built for sch
 
 ## Project Overview
 
-### What Study Buddy Does
-Study Buddy consolidates a student's entire study workflow into one authenticated workspace: organizing subjects and syllabus chapters, uploading PDF notes, generating conflict-free study schedules, chatting with an AI tutor grounded in uploaded documents, practicing quizzes and descriptive answers, reviewing flashcards, and tracking study streaks and weak topics.
+### What LearnSphere Does
+LearnSphere consolidates a student's entire study workflow into one authenticated workspace: organizing subjects and syllabus chapters, uploading PDF notes, generating conflict-free study schedules, chatting with an AI tutor grounded in uploaded documents, practicing quizzes and descriptive answers, reviewing flashcards, and tracking study streaks and weak topics.
 
 ### Problem It Solves
-Students often juggle disconnected tools for schedules, PDFs, flashcards, timers, and generic AI chatbots that hallucinate outside their course syllabus. Study Buddy connects every study artifact to PostgreSQL and grounds AI tutor responses directly in the student's uploaded PDFs with verifiable chunk citations and a strict-source guardrail.
+Students often juggle disconnected tools for schedules, PDFs, flashcards, timers, and generic AI chatbots that hallucinate outside their course syllabus. LearnSphere connects every study artifact to PostgreSQL and grounds AI tutor responses directly in the student's uploaded PDFs with verifiable chunk citations and a strict-source guardrail.
 
 ### Who Can Use It
 - **School Students (`SCHOOL`):** Structured daily goals, simple concept explanations, and revision reminders.
@@ -114,7 +115,7 @@ flowchart TD
 
 ## Hybrid RAG Pipeline
 
-Study Buddy's AI Tutor uses a **two-stage Hybrid RAG pipeline** that combines dense semantic vector retrieval with sparse lexical BM25 retrieval. Embedding generation and LLM answer generation are strictly decoupled:
+LearnSphere's AI Tutor uses a **two-stage Hybrid RAG pipeline** that combines dense semantic vector retrieval with sparse lexical BM25 retrieval. Embedding generation and LLM answer generation are strictly decoupled:
 
 - **Embedding Model (`embeddingClient.js`):** `gemini-embedding-001` (`:embedContent` for `RETRIEVAL_QUERY`, `:batchEmbedContents` for `RETRIEVAL_DOCUMENT`) outputting **768-dimensional** L2-normalized vectors.
 - **Answer Generation Model (`llmClient.js`):** Configured `LLM_MODEL` (e.g., `gemini-3.5-flash-lite` via `:generateContent` with `responseMimeType: "application/json"` and Zod schema validation).
@@ -365,7 +366,7 @@ All routes are mounted under `/api` (`backend/src/routes/index.js`). Protected r
 
 ## Database Design
 
-Study Buddy uses **16 Prisma models** in `backend/prisma/schema.prisma`, all isolated by `userId` (directly or via `Subject`):
+LearnSphere uses **16 Prisma models** in `backend/prisma/schema.prisma`, all isolated by `userId` (directly or via `Subject`):
 
 - **Core Learning & RAG Models:**
   - `User` (`id`, `name`, `email`, `password`, `educationLevel`, `createdAt`)

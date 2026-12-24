@@ -94,7 +94,7 @@ export const FocusTimerProvider = ({ children }) => {
 
       if (typeof window !== 'undefined' && 'Notification' in window && Notification.permission === 'granted') {
         try {
-          new Notification('Study Buddy Focus Complete!', {
+          new Notification('LearnSphere Focus Complete!', {
             body: `Great job! You completed a ${completedDuration}-minute study session.`,
           });
         } catch {

@@ -49,8 +49,8 @@ export const HomePage = () => {
                 </Badge>
 
                 <h1 className="font-display text-4xl font-extrabold leading-tight text-ink-900 sm:text-5xl lg:text-[3.4rem]">
-                  Meet <span className="text-lavender-600">Study Buddy</span>, your calm & smart AI
-                  learning companion.
+                  Meet <span className="text-lavender-600">LearnSphere</span> — Learn smarter. Grow
+                  further.
                 </h1>
 
                 <p className="mx-auto mt-5 max-w-xl text-base font-medium leading-relaxed text-ink-700 sm:text-lg lg:mx-0">

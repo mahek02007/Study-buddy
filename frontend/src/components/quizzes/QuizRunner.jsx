@@ -267,7 +267,7 @@ export const QuizRunner = ({ quiz, onExit, onAttemptSaved }) => {
         {isDescriptive ? (
           <div className="mt-5">
             <label htmlFor="descriptive-answer" className="block text-xs font-bold text-ink-700">
-              Write your answer below (evaluated by Study Buddy AI on submission):
+              Write your answer below (evaluated by LearnSphere AI on submission):
             </label>
             <textarea
               id="descriptive-answer"

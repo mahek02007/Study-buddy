@@ -25,7 +25,7 @@ export const ForgotPasswordPage = () => {
   return (
     <AuthLayout
       title="Reset your password"
-      subtitle="Enter the email associated with your Study Buddy account."
+      subtitle="Enter the email associated with your LearnSphere account."
       footer={
         <Link
           to="/login"

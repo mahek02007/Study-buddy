@@ -27,7 +27,7 @@ export const WelcomeBanner = ({ todayHours = 0 }) => {
           <div className="flex flex-wrap items-center gap-2">
             <Badge color="lavender">
               <Sparkles className="h-3.5 w-3.5" />
-              {firstName ? `${firstName}’s Workspace` : 'Study Buddy Dashboard'}
+              {firstName ? `${firstName}’s Workspace` : 'LearnSphere Workspace'}
             </Badge>
             <Badge color="mint">Live PostgreSQL Workspace</Badge>
           </div>

@@ -7,7 +7,7 @@ export const StudyMascot = ({ className = '' }) => {
         xmlns="http://www.w3.org/2000/svg"
         className="w-full h-auto drop-shadow-[0_18px_36px_rgba(101,72,207,0.12)]"
         role="img"
-        aria-label="Friendly pastel Study Buddy owl mascot reading a book surrounded by soft sparkles"
+        aria-label="LearnSphere owl mascot reading a book surrounded by soft sparkles"
       >
         {/* Soft background blobs */}
         <circle cx="195" cy="175" r="130" fill="#ECE7FF" />

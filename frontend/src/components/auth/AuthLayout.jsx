@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { BookOpen, Sparkles, Sun, Moon } from 'lucide-react';
+import { Sparkles, Sun, Moon } from 'lucide-react';
 import { StudyMascot } from '../illustrations/StudyMascot.jsx';
 import { Badge } from '../common/Badge.jsx';
+import { BrandLogo } from '../common/BrandLogo.jsx';
 import { useTheme } from '../../context/ThemeContext.jsx';
 
 export const AuthLayout = ({ title, subtitle, children, footer }) => {
@@ -22,15 +23,13 @@ export const AuthLayout = ({ title, subtitle, children, footer }) => {
         {/* Left playful pastel welcome panel */}
         <div className="hidden flex-col justify-between bg-gradient-to-br from-lavender-100 via-cream-50 to-mint-100 p-8 lg:col-span-5 lg:flex">
           <Link to="/login" className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white dark:bg-[#292943] text-lavender-600 shadow-soft">
-              <BookOpen className="h-5 w-5" />
-            </div>
+            <BrandLogo />
             <div>
               <p className="font-display text-lg font-extrabold leading-none text-ink-900">
-                Study Buddy
+                LearnSphere
               </p>
               <p className="mt-0.5 text-[11px] font-semibold text-ink-500">
-                AI Learning Companion
+                Learn smarter. Grow further.
               </p>
             </div>
           </Link>
@@ -57,10 +56,11 @@ export const AuthLayout = ({ title, subtitle, children, footer }) => {
         <div className="flex flex-col justify-center p-6 sm:p-10 lg:col-span-7">
           {/* Mobile brand header */}
           <div className="mb-6 flex items-center gap-2.5 lg:hidden">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-lavender-100 text-lavender-600">
-              <BookOpen className="h-5 w-5" />
+            <BrandLogo size="sm" />
+            <div>
+              <p className="font-display text-lg font-extrabold leading-none text-ink-900">LearnSphere</p>
+              <p className="text-[11px] font-semibold text-ink-500">Your Personal AI Learning Companion</p>
             </div>
-            <p className="font-display text-lg font-extrabold text-ink-900">Study Buddy</p>
           </div>
 
           <div>

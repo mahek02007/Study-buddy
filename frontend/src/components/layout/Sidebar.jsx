@@ -18,6 +18,7 @@ import {
   X,
 } from 'lucide-react';
 import { cn } from '../../utils/cn.js';
+import { BrandLogo } from '../common/BrandLogo.jsx';
 import { fetchAnalyticsOverview } from '../../services/productivityService.js';
 
 export const SIDEBAR_ITEMS = [
@@ -48,12 +49,10 @@ export const Sidebar = ({ mobileOpen, onClose }) => {
     <div className="flex h-full flex-col bg-white/95 dark:bg-[#19192B] backdrop-blur-md border-r border-lavender-100 transition-colors duration-200">
       <div className="flex h-18 items-center justify-between px-5 border-b border-lavender-100/70">
         <NavLink to="/" onClick={onClose} className="flex items-center gap-3 group">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-lavender-100 text-lavender-600 shadow-soft transition-transform duration-200 group-hover:scale-105">
-            <BookOpen className="h-5 w-5" />
-          </div>
+          <BrandLogo className="transition-transform duration-200 group-hover:scale-105" />
           <div>
-            <p className="font-display text-base font-extrabold leading-none text-ink-900">Study Buddy</p>
-            <p className="mt-1 text-[11px] font-semibold text-ink-500">Learning Companion</p>
+            <p className="font-display text-base font-extrabold leading-none text-ink-900">LearnSphere</p>
+            <p className="mt-1 text-[11px] font-semibold text-ink-500">Learn smarter. Grow further.</p>
           </div>
         </NavLink>
         <button type="button" onClick={onClose} className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-xl text-ink-500 hover:bg-lavender-50" aria-label="Close sidebar">

@@ -86,7 +86,7 @@ export const errorHandler = (err, _req, res, _next) => {
   }
 
   if (!env.isProduction && statusCode >= 500) {
-    console.error('[Study Buddy API Error]', err);
+    console.error('[LearnSphere API Error]', err);
   }
 
   res.status(statusCode).json({

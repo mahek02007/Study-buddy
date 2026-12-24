@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { BookOpen, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { PageContainer } from './PageContainer.jsx';
 import { StatusPill } from '../common/StatusPill.jsx';
+import { BrandLogo } from '../common/BrandLogo.jsx';
 
 const NAV_LINKS = [
   { label: 'Overview', href: '#overview' },
@@ -16,15 +17,13 @@ export const Navbar = ({ statusState, statusLabel }) => {
     <header className="sticky top-0 z-30 border-b border-lavender-100/80 bg-white/80 backdrop-blur-md">
       <PageContainer className="flex h-18 items-center justify-between gap-4">
         <a href="#overview" className="flex items-center gap-3 group">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-lavender-100 text-lavender-600 shadow-soft transition-transform duration-200 group-hover:scale-105">
-            <BookOpen className="h-5 w-5" />
-          </div>
+          <BrandLogo className="transition-transform duration-200 group-hover:scale-105" />
           <div>
             <p className="font-display text-lg font-extrabold leading-none text-ink-900">
-              Study Buddy
+              LearnSphere
             </p>
             <p className="mt-0.5 text-[11px] font-semibold text-ink-500">
-              AI Learning Companion
+              Learn smarter. Grow further.
             </p>
           </div>
         </a>

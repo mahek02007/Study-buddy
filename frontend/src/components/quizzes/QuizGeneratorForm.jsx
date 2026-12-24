@@ -114,7 +114,7 @@ export const QuizGeneratorForm = ({ subjects = [], onQuizGenerated }) => {
           Add a Subject to Generate Grounded Quizzes
         </h2>
         <p className="mx-auto mt-1 max-w-md text-xs sm:text-sm font-medium text-ink-700">
-          Study Buddy generates questions directly from your subjects, syllabus chapters, and
+          LearnSphere generates questions directly from your subjects, syllabus chapters, and
           uploaded PDF materials.
         </p>
         <Link to="/subjects" className="mt-4 inline-block">

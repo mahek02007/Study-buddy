@@ -56,7 +56,7 @@ export const LoginPage = () => {
       subtitle="Sign in to continue your study streak and saved progress."
       footer={
         <>
-          New to Study Buddy?{' '}
+          New to LearnSphere?{' '}
           <Link to="/register" className="font-bold text-lavender-600 hover:underline">
             Create an account
           </Link>

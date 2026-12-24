@@ -1,13 +1,11 @@
 import { Navigate, useLocation } from 'react-router-dom';
-import { BookOpen } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
+import { BrandLogo } from '../common/BrandLogo.jsx';
 
 const AuthLoadingScreen = () => (
   <div className="flex min-h-screen flex-col items-center justify-center gap-4 px-4">
-    <div className="flex h-14 w-14 items-center justify-center rounded-3xl bg-lavender-100 text-lavender-600 shadow-card animate-pulse">
-      <BookOpen className="h-7 w-7" />
-    </div>
-    <p className="font-display text-sm font-bold text-ink-700">Checking your Study Buddy session...</p>
+    <BrandLogo size="lg" className="animate-pulse rounded-3xl" />
+    <p className="font-display text-sm font-bold text-ink-700">Checking your LearnSphere session...</p>
   </div>
 );
 

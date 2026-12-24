@@ -81,7 +81,7 @@ export const RegisterPage = () => {
   return (
     <AuthLayout
       title="Create your account"
-      subtitle="Join Study Buddy to keep your subjects, quizzes, and study streaks organized."
+      subtitle="Join LearnSphere to keep your subjects, quizzes, and study streaks organized."
       footer={
         <>
           Already have an account?{' '}
