@@ -33,6 +33,8 @@ export const env = {
   llmApiBaseUrl: process.env.LLM_API_BASE_URL?.trim() || '',
   llmApiKey: process.env.LLM_API_KEY?.trim() || '',
   llmModel: process.env.LLM_MODEL?.trim() || '',
+  llmEmbeddingModel: process.env.LLM_EMBEDDING_MODEL?.trim() || 'gemini-embedding-001',
+  llmEmbeddingDimensions: parsePort(process.env.LLM_EMBEDDING_DIMENSIONS, 768),
 };
 
 export const hasDatabaseConfig = () => Boolean(env.databaseUrl);

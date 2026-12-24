@@ -27,6 +27,11 @@ const mapPrismaError = (err) => {
           statusCode: 400,
           message: 'Malformed identifier format.',
         };
+      case 'P2028':
+        return {
+          statusCode: 503,
+          message: 'Database transaction timed out. Please retry.',
+        };
       default:
         return {
           statusCode: 400,

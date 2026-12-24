@@ -1,6 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="18" fill="#EAE4FF"/>
-  <path d="M18 22.5C18 19.4624 20.4624 17 23.5 17H30C31.1046 17 32 17.8954 32 19V45.5C32 45.5 29 43 23.5 43H20.5C19.1193 43 18 41.8807 18 40.5V22.5Z" fill="#FFFFFF" stroke="#6E56CF" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M46 22.5C46 19.4624 43.5376 17 40.5 17H34C32.8954 17 32 17.8954 32 19V45.5C32 45.5 35 43 40.5 43H43.5C44.8807 43 46 41.8807 46 40.5V22.5Z" fill="#DFF7EE" stroke="#6E56CF" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M45 12L46.4 15.6L50 17L46.4 18.4L45 22L43.6 18.4L40 17L43.6 15.6L45 12Z" fill="#FF9E7D"/>
+  <defs>
+    <linearGradient id="ls-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B7CF6" />
+      <stop offset="100%" stop-color="#6F5EE3" />
+    </linearGradient>
+    <linearGradient id="ls-ring" x1="14" y1="46" x2="50" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD9C2" />
+      <stop offset="100%" stop-color="#FFB86B" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#ls-bg)" />
+  <circle cx="32" cy="32" r="17" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2" />
+  <ellipse cx="32" cy="32" rx="22" ry="9.5" transform="rotate(-28 32 32)" stroke="url(#ls-ring)" stroke-width="2.75" stroke-linecap="round" />
+  <path d="M23 26.5C23 24.8431 24.3431 23.5 26 23.5H31C31.5523 23.5 32 23.9477 32 24.5V40.5C32 40.5 29.8 38.8 26 38.8H24.5C23.6716 38.8 23 38.1284 23 37.3V26.5Z" fill="#FFFFFF" />
+  <path d="M41 26.5C41 24.8431 39.6569 23.5 38 23.5H33C32.4477 23.5 32 23.9477 32 24.5V40.5C32 40.5 34.2 38.8 38 38.8H39.5C40.3284 38.8 41 38.1284 41 37.3V26.5Z" fill="#D9F6EE" />
+  <circle cx="48.5" cy="18.5" r="3" fill="#FFB86B" />
 </svg>

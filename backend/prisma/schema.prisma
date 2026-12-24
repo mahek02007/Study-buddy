@@ -242,13 +242,15 @@ model StudyMaterial {
 }
 
 model StudyMaterialChunk {
-  id         String        @id @default(cuid())
-  materialId String
-  material   StudyMaterial @relation(fields: [materialId], references: [id], onDelete: Cascade)
-  chunkIndex Int
-  content    String
-  wordCount  Int           @default(0)
-  createdAt  DateTime      @default(now())
+  id             String                        @id @default(cuid())
+  materialId     String
+  material       StudyMaterial                 @relation(fields: [materialId], references: [id], onDelete: Cascade)
+  chunkIndex     Int
+  content        String
+  wordCount      Int                           @default(0)
+  embedding      Unsupported("vector(768)")?
+  embeddingModel String?
+  createdAt      DateTime                      @default(now())
 
   @@unique([materialId, chunkIndex])
   @@index([materialId])
